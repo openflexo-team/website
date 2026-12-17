@@ -22,4 +22,4 @@ Contribution: We propose an open-source framework based on Pimca, a domain speci
 
 ## 3. Download
 
-[Download prototype](http://downloads.openflexo.org/CTA)
+[Download prototype](https://downloads.openflexo.org/#cta)

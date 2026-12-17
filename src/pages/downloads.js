@@ -229,6 +229,26 @@ const TEMURIN8_JRE_WINDOWS = 'https://adoptium.net/temurin/releases/?version=8&o
 const TEMURIN8 = 'https://adoptium.net/temurin/releases/?version=8'
 const RELEASES = 'https://downloads.openflexo.org/openflexo/2.99/'
 const SNAPSHOTS = 'https://downloads.openflexo.org/openflexo/3.0-SNAPSHOT/'
+const DOWNLOAD_SERVER = 'https://downloads.openflexo.org/'
+
+function AllDownloads() {
+    return (
+        <div className="alert alert--success margin-bottom--lg" id="all-downloads">
+            <h2>All downloads and continuous builds</h2>
+            <p>
+                Every installer published by Openflexo is listed on <a href={DOWNLOAD_SERVER}>downloads.openflexo.org</a>,
+                {' '}always up to date: the release and the latest <b>continuous build</b> (rebuilt every week from the
+                {' '}development branches) of each application, their earlier builds and the older versions.
+            </p>
+            <ul>
+                <li><a href={DOWNLOAD_SERVER + '#openflexo'}><b>Openflexo</b></a>: the 2.99 release and the 3.0 continuous build of the infrastructure packages described below.</li>
+                <li><a href={DOWNLOAD_SERVER + '#formose'}><b>Formose</b></a>: Formod, the requirements engineering tool of the <Link to="/docs/research/projects/formose">Formose project</Link>.</li>
+                <li><a href={DOWNLOAD_SERVER + '#pamela-editor'}><b>PAMELA Editor</b></a>: the graphical editor of PAMELA models.</li>
+                <li><a href={DOWNLOAD_SERVER + '#cta'}><b>Cyber Threat Application</b></a>: the prototype of the <Link to="/docs/research/projects/cta">CTA project</Link>.</li>
+            </ul>
+        </div>
+    )
+}
 
 function serverDownloadUrl() {
     for (const version of downloads_list.versions) {
@@ -380,7 +400,8 @@ tar -xzf ~/Downloads/"Openflexo Designer 2.99.tar.gz"
                 installed — each installer embeds its own Java 17 runtime. None of them is signed, so your system
                 warns you the first time you run one. Every build is in
                 {' '}<a href={SNAPSHOTS}>the snapshot directory</a>, under its date, with a <code>SHA256SUMS</code> file
-                per platform; the 3.0 section of the table above links to a recent build.
+                per platform; the 3.0 section of the table above links to a recent build, and
+                {' '}<a href={DOWNLOAD_SERVER + '#openflexo'}>the download server</a> always shows the latest one.
             </p>
             <ul>
                 <li>
@@ -418,6 +439,7 @@ export default function downloads() {
         <Layout title="Downloads" description="Openflexo is a model-federation infrastructure software.">
             <HomepageHeader title="DOWNLOAD OPENFLEXO INFRASTRUCTURE" />
             <div className="container">
+              <AllDownloads />
               <div>
                 <h1>About Openflexo Software...</h1>
                 <p>

@@ -25,7 +25,7 @@ Builds run entirely on **Gradle**, through Jenkins jobs, one family of jobs per 
 continuous/`SNAPSHOT` builds triggered on a push, manual release-candidate builds, and manual
 release builds. Each publishes to the Openflexo Artifactory
 ([maven.openflexo.org](https://maven.openflexo.org/artifactory)); a release candidate or release
-also lands on the [download server](https://downloads.openflexo.org/openflexo/). Because components
+also lands on the [download server](https://downloads.openflexo.org/). Because components
 version independently, a release wave builds them in dependency order, which follows the layers (the utilities first, then Connie, Pamela, Gina and Diana, then the core and everything above it) — the platform-wide packages
 (the editors, `openflexo-packaging`) come last, once everything they depend on has published.
 

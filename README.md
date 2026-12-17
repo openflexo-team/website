@@ -58,6 +58,8 @@ The project structure for the OpenFlexo documentation website is organized as fo
 
 - `src`: Contains any source code or JavaScript-related files that may be required for customizing the website.
 
+- `downloads-server`: The home page of downloads.openflexo.org (static files copied to the download server, not part of the Docusaurus build). See its README.
+
 - `sidebars.js`: This file defines the navigation structure and sidebar content for the documentation.
 
 ## Writing Documentation

@@ -43,7 +43,7 @@ Two academic partners and three companies, all with a strong background in forma
 
 ## Download
 
-[Download the Formose prototype](http://downloads.openflexo.org/Formose)
+[Download Formod, the tool of the Formose project](https://downloads.openflexo.org/#formose)
 
 ## Website
 

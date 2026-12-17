@@ -283,3 +283,25 @@ inconsistency this entry fixes.
   table of contents like any other doc.
 * Redirects added for the three old URLs (`/docs/components`, `/partners`, `/contributors`); the
   footer's "Contributors" and "Partners" links point at the new doc paths directly.
+
+## WEB-F-20 — a home page for downloads.openflexo.org  ·  `IN PROGRESS`
+
+**Status:** IN PROGRESS — written and tried against the server; to be copied to the server
+
+The root of downloads.openflexo.org was a one-line page of 2018 pointing to `/openflexo` only: the
+Formose, PAMELA Editor and CTA directories, the continuous builds and the releases were reachable
+only by browsing raw Apache listings, and the site's footer pointed to `/openflexo/` alone.
+
+* `downloads-server/` holds the new page (README there): the look of openflexo.org, one section per
+  product (Openflexo, Formose, PAMELA Editor, CTA), the current release and continuous build of each
+  shown as a table of packages by platform with their sizes and checksums, earlier builds and older
+  versions folded. It reads the server's own listings, so a published build appears without any
+  change to the page.
+* The Downloads page of the site opens with a box linking to every product of that page; the
+  footer's "Continuous/nightly builds" becomes "All downloads and continuous builds" (the page) and
+  the Community column gains "Downloads"; the Formose and CTA project pages and the release
+  engineering page link to it.
+
+Left: copy the three files to the root of the download server (see `downloads-server/README.md`),
+then mark this entry `DONE`.
+

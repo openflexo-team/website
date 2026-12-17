@@ -155,8 +155,8 @@ const config = {
                 to: 'https://jenkins.openflexo.org',
               },
               {
-                label: 'Continuous/nightly builds',
-                to: 'https://downloads.openflexo.org/openflexo/',
+                label: 'All downloads and continuous builds',
+                to: 'https://downloads.openflexo.org/',
               },
               {
                 label: 'Openflexo artifactory',
@@ -213,6 +213,10 @@ const config = {
           {
             title: 'Community',
             items: [
+              {
+                to: '/downloads',
+                label: 'Downloads',
+              },
               {
                 to: '/docs/community/contributors',
                 label: 'Contributors',

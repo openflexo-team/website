@@ -1,0 +1,114 @@
+/* Colours and fonts of openflexo.org (Docusaurus, Infima theme, src/css/custom.css). */
+:root {
+    --primary: #87b924;
+    --primary-dark: #6a911a;
+    --secondary: #425b71;
+    --text: #1c1e21;
+    --muted: #606770;
+    --background: #fff;
+    --surface: #f5f6f7;
+    --border: #dadde1;
+    --footer: #303846;
+    --font: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+    --mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--background);
+}
+
+a { color: var(--primary-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: var(--mono); font-size: 90%; background: var(--surface); border: 1px solid #0000001a;
+    border-radius: 4px; padding: 0.05rem 0.3rem; }
+
+/* Navigation bar */
+.navbar {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px; padding: 0 1rem;
+    background: var(--background);
+    box-shadow: 0 1px 2px 0 #0000001a;
+    position: sticky; top: 0; z-index: 10;
+}
+.navbar-brand { display: flex; align-items: center; gap: 0.5rem; color: var(--text); font-weight: 700; }
+.navbar-brand:hover { text-decoration: none; }
+.navbar-links { display: flex; align-items: center; gap: 1.25rem; }
+.navbar-links a { color: var(--text); font-weight: 500; }
+.navbar-links a:hover { color: var(--primary); text-decoration: none; }
+.navbar-button { background: var(--primary); color: #fff !important; border-radius: 0.4rem; padding: 0.3rem 0.9rem; }
+.navbar-button:hover { background: var(--primary-dark); }
+
+/* Banner, as HomepageHeader of the site */
+.hero { text-align: center; padding: 2rem 1rem; position: relative; }
+.hero h1 { font-size: 2.5rem; margin: 0 0 1.5rem; }
+.hero hr { border: 0; height: 3px; width: 120px; background: var(--primary); margin: 0 auto 1rem; }
+.hero p { font-size: 13pt; max-width: 50rem; margin: 0 auto; }
+
+.container { max-width: 1140px; margin: 0 auto; padding: 0 1rem 2rem; }
+
+.intro { background: var(--surface); border-radius: 0.4rem; padding: 1rem 1.5rem; margin-bottom: 2rem; }
+.toc { font-weight: 500; }
+
+/* Products */
+.product { margin-bottom: 3rem; scroll-margin-top: 70px; }
+.product h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 2rem; margin: 0 0 0.5rem;
+    border-bottom: 3px solid var(--primary); padding-bottom: 0.3rem; }
+.product-logo { height: 40px; }
+
+.card { border: 1px solid var(--border); border-radius: 0.4rem; padding: 1rem 1.5rem; margin: 1rem 0;
+    box-shadow: 0 1px 2px 0 #0000001a; }
+.card.continuous { border-left: 5px solid var(--primary); }
+.card.release { border-left: 5px solid var(--secondary); }
+.card h3 { margin: 0 0 0.3rem; font-size: 1.3rem; }
+.note { margin: 0 0 0.5rem; color: var(--muted); }
+
+.badge { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.03em; color: #fff; border-radius: 0.3rem; padding: 0.1rem 0.5rem; vertical-align: middle; }
+.badge.continuous { background: var(--primary); }
+.badge.release { background: var(--secondary); }
+
+.build-date { margin: 0.5rem 0; font-weight: 500; }
+
+/* Builds table */
+.table-wrapper { overflow-x: auto; }
+table.builds { border-collapse: collapse; width: 100%; margin: 0.5rem 0; }
+table.builds th, table.builds td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; vertical-align: top; text-align: left; }
+table.builds thead th { background: var(--surface); white-space: nowrap; }
+table.builds tbody tr:nth-child(2n) { background: #fafbfc; }
+.os-icon { height: 18px; vertical-align: -3px; margin-right: 0.4rem; opacity: 0.6; }
+td.package { min-width: 12rem; }
+a.file { display: block; white-space: nowrap; }
+.size { color: var(--muted); font-size: 0.85em; margin-left: 0.4rem; }
+.hint { color: var(--muted); font-size: 0.9em; }
+.none { color: var(--border); }
+tr.checksums td { font-size: 0.9em; color: var(--muted); }
+.other-files { margin-top: 0; }
+
+details { margin: 0.5rem 0; }
+summary { cursor: pointer; font-weight: 500; }
+details.version { border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.4rem 1rem; }
+details.version[open] { padding-bottom: 1rem; }
+ul.dates { columns: 4 9rem; margin: 0.5rem 0; }
+.archive h3 { margin: 1.5rem 0 0.5rem; }
+
+.alert { background: #fff8e6; border-left: 5px solid #e6a700; padding: 0.5rem 1rem; border-radius: 0.3rem; }
+
+/* Footer, dark as on the site */
+.footer { background: var(--footer); color: #ebedf0; padding: 2rem 1rem; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 2rem; max-width: 1140px; margin: 0 auto; }
+.footer h4 { margin: 0 0 0.5rem; color: #fff; }
+.footer a { display: block; color: #ebedf0; line-height: 2; }
+.footer a:hover { color: var(--primary); text-decoration: none; }
+.copyright { text-align: center; margin: 2rem 0 0; }
+
+@media (max-width: 700px) {
+    .navbar-links a:not(.navbar-button) { display: none; }
+    .hero h1 { font-size: 1.8rem; }
+}
