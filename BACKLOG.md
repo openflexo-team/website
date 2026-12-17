@@ -284,9 +284,11 @@ inconsistency this entry fixes.
 * Redirects added for the three old URLs (`/docs/components`, `/partners`, `/contributors`); the
   footer's "Contributors" and "Partners" links point at the new doc paths directly.
 
-## WEB-F-20 — a home page for downloads.openflexo.org  ·  `IN PROGRESS`
+## WEB-F-20 — a home page for downloads.openflexo.org  ·  `DONE`
 
-**Status:** IN PROGRESS — written and tried against the server; to be copied to the server
+**GitHub:** [openflexo-team/website#52](https://github.com/openflexo-team/website/issues/52)
+
+**Status:** DONE
 
 The root of downloads.openflexo.org was a one-line page of 2018 pointing to `/openflexo` only: the
 Formose, PAMELA Editor and CTA directories, the continuous builds and the releases were reachable
@@ -302,6 +304,8 @@ only by browsing raw Apache listings, and the site's footer pointed to `/openfle
   the Community column gains "Downloads"; the Formose and CTA project pages and the release
   engineering page link to it.
 
-Left: copy the three files to the root of the download server (see `downloads-server/README.md`),
-then mark this entry `DONE`.
+* Deployment follows the site: the `website` job stages `downloads-server/` on the server, and
+  `website-production` copies it to the root of downloads.openflexo.org (`downloads-server/README.md`).
+* Online since 2026-12-17 (Jenkins `website` #1502, `website-production` #73): every product read
+  from the server, the site's Downloads box and footer point to it.
 

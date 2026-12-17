@@ -38,13 +38,18 @@ The website links to the anchors `#openflexo`, `#formose`, `#pamela-editor` and 
 
 ## Deploying
 
-The root of the server is the `downloads` directory of the account that the publication jobs use
-(`DOWNLOAD_ROOT` of `openflexo-packaging/tools/publish-installers.sh` is `~/downloads/openflexo`).
-It replaces the former one-line `index.html` of that directory:
+Nothing to do by hand: the page follows the site.
 
-```bash
-scp index.html downloads.css downloads.js <user>@downloads.openflexo.org:downloads/
-```
+1. The Jenkins job `website` (the test site, built from `master`) also copies this directory to a
+   staging directory of the server, outside the published sites: `website-staging/downloads-server/`
+   in the home of the `jenkins` account of openflexo.org.
+2. The job `website-production` (promotion of the test site) then copies the three files to
+   `~/downloads/` of that same account, the root of downloads.openflexo.org (openflexo.org and
+   downloads.openflexo.org are the same machine; the publication jobs write the installers there too).
+
+So the page in production is always the one of the commit that the production site was promoted
+from. A first run of `website-production` before any run of `website` fails on its last line (nothing
+staged yet), after the site itself has been promoted.
 
 ## Trying it locally
 
