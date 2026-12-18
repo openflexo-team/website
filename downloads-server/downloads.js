@@ -39,6 +39,32 @@ const PRODUCTS = [
         ],
     },
     {
+        id: 'fml-vscode',
+        dir: 'FML-VSCode',
+        name: 'FML for VS Code',
+        description: 'FML, the modelling language of Openflexo, in <a href="https://code.visualstudio.com/">VS Code</a>: ' +
+            'diagnostics as you type (syntax errors, unresolved types, validation) and colouring, from the Openflexo FML language ' +
+            'server embedded in the extension. Each technology adapter is an extension of its own. Needs Java 17 or later on the machine.',
+        // A .vsix runs on every platform: the files are in the dated folder itself, shown in one "All platforms" column
+        platformIndependent: true,
+        featured: [
+            {version: '3.0-SNAPSHOT', kind: 'continuous',
+                note: 'Built after each build of the technology adapters. Install <b>FML (OpenFlexo)</b> first, then the adapters ' +
+                    'your FML units use: in VS Code, Extensions view, menu <i>…</i> then <i>Install from VSIX…</i>, or ' +
+                    '<code>code --install-extension &lt;file&gt;</code>. <a href="https://github.com/openflexo-team/openflexo-vscode">' +
+                    'More about the extension</a>. The adapter bundles are for the language server in another editor: ' +
+                    '<a href="https://github.com/openflexo-team/openflexo-core/tree/3.0/fml-lsp">fml-lsp</a>.'},
+        ],
+        packages: [
+            {name: 'FML (OpenFlexo)', match: /^fml-language-/, hint: 'The extension, with the FML language server'},
+            {name: 'FML JSON', match: /^fml-json-/, hint: 'Technology adapter for JSON documents'},
+            {name: 'FML CSV', match: /^fml-csv-/, hint: 'Technology adapter for CSV files'},
+            {name: 'FML DocX', match: /^fml-docx-/, hint: 'Technology adapter for Word documents'},
+            {name: 'FML OWL', match: /^fml-owl-/, hint: 'Technology adapter for OWL ontologies'},
+            {name: 'Adapter bundles', match: /-lsp-bundle\.zip$/i, hint: 'The same adapters for the language server in another editor'},
+        ],
+    },
+    {
         id: 'formose',
         dir: 'Formose',
         name: 'Formose',
@@ -85,6 +111,9 @@ const PLATFORMS = [
     {dir: 'Mac', label: 'macOS', icon: SITE + '/img/downloads/os_mac.png'},
     {dir: 'Linux', label: 'Linux', icon: SITE + '/img/downloads/os_linux.png'},
 ]
+
+// The column of a product whose files are in the dated folder itself (platformIndependent)
+const ALL_PLATFORMS = {dir: 'all', label: 'All platforms'}
 
 const KIND_LABELS = {continuous: 'Continuous build', release: 'Release'}
 
@@ -187,6 +216,8 @@ function formatDate(date) {
 /** What a file is, from its name, for the text of its link. */
 function fileKind(name) {
     const lower = name.toLowerCase()
+    if (lower.endsWith('.vsix')) return 'VS Code extension (.vsix)'
+    if (lower.endsWith('-lsp-bundle.zip')) return name.replace(/-\d[^]*-lsp-bundle\.zip$/i, '') + ' bundle (.zip)'
     if (lower.endsWith('.exe')) return 'installer (.exe)'
     if (lower.endsWith('.msi')) return 'installer (.msi)'
     if (lower.endsWith('.dmg')) return 'disk image (.dmg)'
@@ -199,7 +230,7 @@ function fileKind(name) {
 }
 
 // Order of the files in a cell: installers first, portable archives last
-const KIND_ORDER = ['.exe', '.msi', '.dmg', '.deb', '.rpm', '.zip', '.tar.gz']
+const KIND_ORDER = ['.vsix', '.exe', '.msi', '.dmg', '.deb', '.rpm', '.zip', '.tar.gz']
 const kindRank = name => {
     const index = KIND_ORDER.findIndex(ext => name.toLowerCase().endsWith(ext))
     return (index < 0 ? KIND_ORDER.length : index) + (name.toLowerCase().includes('image') ? 0.5 : 0)
@@ -212,7 +243,11 @@ function fileLink(file) {
 }
 
 function buildTable(product, files) {
-    const platforms = PLATFORMS.filter(p => files[p.dir].length > 0)
+    if (product.platformIndependent) {
+        // The files of the dated folder itself fill one column instead of the list of other files
+        files = {...files, [ALL_PLATFORMS.dir]: files.other, other: []}
+    }
+    const platforms = (product.platformIndependent ? [ALL_PLATFORMS] : PLATFORMS).filter(p => files[p.dir].length > 0)
     const rows = new Map(product.packages.map(p => [p, Object.fromEntries(platforms.map(pl => [pl.dir, []]))]))
     const unmatched = []
     const checksums = {}
@@ -234,7 +269,7 @@ function buildTable(product, files) {
     const table = el('table', {class: 'builds'})
     const head = el('tr', {}, el('th', {}, 'Package'))
     for (const platform of platforms) {
-        head.append(el('th', {}, el('img', {src: platform.icon, alt: '', class: 'os-icon'}), platform.label))
+        head.append(el('th', {}, platform.icon ? el('img', {src: platform.icon, alt: '', class: 'os-icon'}) : null, platform.label))
     }
     table.append(el('thead', {}, head))
     const body = el('tbody')

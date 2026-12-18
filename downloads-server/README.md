@@ -33,7 +33,11 @@ constant at the top of `downloads.js`. Edit it when:
 * a package is added to a product (add it to `packages`; a file that matches none is still listed,
   under "Other files").
 
-The website links to the anchors `#openflexo`, `#formose`, `#pamela-editor` and `#cta`
+A product whose files run on every platform (the VS Code extensions of `FML-VSCode`) has them in the dated
+folder itself, `/<product directory>/<version>/<yyyy-MM-dd>/<files>`, and declares `platformIndependent: true`:
+they fill the same table, in one "All platforms" column.
+
+The website links to the anchors `#openflexo`, `#fml-vscode`, `#formose`, `#pamela-editor` and `#cta`
 (`src/pages/downloads.js`, `docs/research/projects/`): keep them stable.
 
 ## Deploying

@@ -242,6 +242,7 @@ function AllDownloads() {
             </p>
             <ul>
                 <li><a href={DOWNLOAD_SERVER + '#openflexo'}><b>Openflexo</b></a>: the 2.99 release and the 3.0 continuous build of the infrastructure packages described below.</li>
+                <li><a href={DOWNLOAD_SERVER + '#fml-vscode'}><b>FML for VS Code</b></a>: the VS Code extension for FML, with the Openflexo FML language server, and its technology adapters (needs Java 17 or later).</li>
                 <li><a href={DOWNLOAD_SERVER + '#formose'}><b>Formose</b></a>: Formod, the requirements engineering tool of the <Link to="/docs/research/projects/formose">Formose project</Link>.</li>
                 <li><a href={DOWNLOAD_SERVER + '#pamela-editor'}><b>PAMELA Editor</b></a>: the graphical editor of PAMELA models.</li>
                 <li><a href={DOWNLOAD_SERVER + '#cta'}><b>Cyber Threat Application</b></a>: the prototype of the <Link to="/docs/research/projects/cta">CTA project</Link>.</li>

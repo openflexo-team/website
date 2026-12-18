@@ -309,7 +309,7 @@ only by browsing raw Apache listings, and the site's footer pointed to `/openfle
 * Online since 2026-12-17 (Jenkins `website` #1502, `website-production` #73): every product read
   from the server, the site's Downloads box and footer point to it.
 
-## WEB-F-21 — downloads.openflexo.org lists the FML extension for VS Code and the language-server bundles  ·  `TODO`
+## WEB-F-21 — downloads.openflexo.org lists the FML extension for VS Code and the language-server bundles  ·  `IN PROGRESS`
 
 **GitHub:** [openflexo-team/website#53](https://github.com/openflexo-team/website/issues/53)
 
@@ -317,12 +317,48 @@ only by browsing raw Apache listings, and the site's footer pointed to `/openfle
 
 The snapshots of the FML extension for VS Code and of its adapter extensions (`.vsix`), and the bundles of jars of the technology
 adapters for the FML language server (`lsp-bundle` zips, for editors other than VS Code), are to be published in a dated folder of
-downloads.openflexo.org by a Jenkins PUBLISH job (`VSCODE-F-4` in openflexo-vscode, decided with the user on 2026-12-17). The home
+downloads.openflexo.org by the Jenkins job `openflexo-vscode-3.0` (parameter `PUBLISH`) (`VSCODE-F-4` in openflexo-vscode, decided with the user on 2026-12-17). The home
 page of the download server shows only the products of the `PRODUCTS` constant of `downloads-server/downloads.js`.
 
-* Add the product to `PRODUCTS` (its directory, once `VSCODE-F-4` has chosen it; the patterns of the `.vsix` and of the bundles,
+* Add the product to `PRODUCTS` (its directory `FML-VSCode/`, chosen with `VSCODE-F-4` on 2026-12-18; the patterns of the `.vsix` and of the bundles,
   which have no platform and appear under "Other files"; an anchor).
 * Link it from the `AllDownloads` box of `src/pages/downloads.js`, and say there that the extension needs a Java 17 or later.
 
 Acceptance: after the first publication, the home page shows the latest snapshot of the extension and of the bundles, with sizes and
 checksums, and the Downloads page of the site links to it.
+
+Progress (2026-12-18): done in the repository, not deployed yet. `PRODUCTS` of `downloads-server/downloads.js` gains **FML for VS Code**
+(`#fml-vscode`, directory `FML-VSCode`, featured `3.0-SNAPSHOT`, packages FML (OpenFlexo), FML JSON, CSV, DocX, OWL and the adapter
+bundles); a product can declare `platformIndependent: true`, its files (at the root of the dated folder) then fill the same table in one
+"All platforms" column, a `.vsix` shown as "VS Code extension (.vsix)" and a bundle as "json-ta bundle (.zip)". The `AllDownloads` box of
+`src/pages/downloads.js` links to it; the README of `downloads-server` and the introduction of the page describe the files at the root of a
+dated folder. Checked with the page served locally against the listings of the server: the first publication of 2026-12-18 (5 `.vsix`, 4
+bundles, `SHA256SUMS`) is shown as expected, the other products unchanged, no error in the console. `scripts/check_site.py --offline` has
+the same 18 errors with and without the change (an existing drift of `downloads.json` against openflexo-packaging, and
+`repository-map.md` to regenerate). Left: the deployment by the jobs `website` then `website-production`.
+
+## WEB-F-22 — an FML playground on openflexo.org, backed by the FML language server  ·  `TODO`
+
+**Status:** TODO
+
+**Idea (2026-12-18, from the user).** A page of openflexo.org where FML is written in the browser and analysed as in VS Code: syntax
+errors, unresolved types, validation issues, completion, hover. It would let a reader try the examples of the user guide (`WEB-F-17`)
+without installing anything.
+
+**Options (not decided).**
+- **Monaco + monaco-languageclient** (TypeFox) in a page of the site, talking by WebSocket to a small relay that starts one FML language
+  server (`fml-lsp` over stdio, `CORE-F-34`) per session. The relay may run the adapter bundles too (`BUILD-F-10`, `FML_LSP_CLASSPATH`).
+- **CodeMirror 6** with a community LSP client: lighter, with a less complete client.
+- Not a playground but simpler: **code-server / openvscode-server** with the `.vsix` of `openflexo-vscode` (`VSCODE-F-2`), no code to
+  write; a whole VS Code in the browser rather than a page of the site.
+
+**Points to settle.**
+- The server analyses units of resource centers on disk: a temporary folder per session, and a document analysed without a workspace
+  folder (not tried yet).
+- `fml-lsp --port` listens on the loopback interface for one client: the browser needs a WebSocket relay.
+- One JVM per session (about 512 MB, 0.5-1 s to start): a limit of sessions, an idle timeout, and where it runs (the openflexo.org host,
+  or the Docker image of the Server).
+- The examples offered in the page (the FML of the user guide), and saving or sharing a playground.
+
+**Acceptance criteria (to refine once an option is chosen).** On a page of openflexo.org, a unit typed in the browser shows its errors
+at their place within seconds, with no installation.
