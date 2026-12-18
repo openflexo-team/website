@@ -24,6 +24,8 @@ What it checks
   placeholders leftover placeholder text and empty sections
   structure    number prefixes in file names, duplicate sidebar positions, invalid category files
   publications src/data/papers.js is what the build rebuilds from src/publis/
+  downloads-page  downloads-server/index.html references downloads.css and downloads.js with the stamp
+               of their content (?v=...), so that a browser does not keep an earlier copy
 """
 import argparse
 import json
@@ -542,6 +544,19 @@ def check_publications(report):
         report.error("publications", "src/data/papers.js differs from src/publis/*.bib, which the build uses to rebuild it: run scripts/update_publications.py")
 
 
+def check_downloads_page(report):
+    import stamp_downloads_page
+    try:
+        _, changed = stamp_downloads_page.stamped_page(
+            (stamp_downloads_page.PAGE_DIR / "index.html").read_text(encoding="utf-8"))
+    except SystemExit as exc:
+        report.error("downloads-page", str(exc))
+        return
+    if changed:
+        report.error("downloads-page", f"downloads-server/index.html: stamp out of date for {', '.join(changed)}: "
+                                       "re-run scripts/stamp_downloads_page.py")
+
+
 def check_placeholders(report):
     files = list(DOCS.rglob("*.md")) + [p for p in (ROOT / "src").rglob("*") if p.suffix in (".js", ".json", ".md")]
     for path in sorted(files):
@@ -608,6 +623,7 @@ def main():
     check_downloads(args.workspace, by_id, by_name, report)
     check_generated(args.workspace, report)
     check_specification(args.workspace, report)
+    check_downloads_page(report)
     check_placeholders(report)
     check_structure(report)
     check_publications(report)

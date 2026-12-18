@@ -313,7 +313,7 @@ only by browsing raw Apache listings, and the site's footer pointed to `/openfle
 
 **GitHub:** [openflexo-team/website#53](https://github.com/openflexo-team/website/issues/53)
 
-**Status:** TODO
+**Status:** IN PROGRESS
 
 The snapshots of the FML extension for VS Code and of its adapter extensions (`.vsix`), and the bundles of jars of the technology
 adapters for the FML language server (`lsp-bundle` zips, for editors other than VS Code), are to be published in a dated folder of
@@ -335,9 +335,21 @@ bundles); a product can declare `platformIndependent: true`, its files (at the r
 dated folder. Checked with the page served locally against the listings of the server: the first publication of 2026-12-18 (5 `.vsix`, 4
 bundles, `SHA256SUMS`) is shown as expected, the other products unchanged, no error in the console. `scripts/check_site.py --offline` has
 the same 18 errors with and without the change (an existing drift of `downloads.json` against openflexo-packaging, and
-`repository-map.md` to regenerate). Left: the deployment by the jobs `website` then `website-production`.
+`repository-map.md` to regenerate).
+
+Resolution (2026-12-18): deployed by `website` #1503 (revision `4dbeabe`) and `website-production` #74. Online: the home page of
+downloads.openflexo.org shows FML for VS Code with the publication of 2026-12-18 in its "All platforms" table, and the Downloads page of
+the site links to it.
+
+Found after the deployment (2026-12-18): a browser that had seen the page the day before kept its copy of `downloads.js` (the server sends
+the three files without `Cache-Control`, only `Last-Modified` and `ETag`), so the new product did not show until a forced reload. Decided
+with the user: `index.html` references `downloads.css` and `downloads.js` with the hash of their content (`?v=<10 hexadecimal digits of
+the SHA-256>`), written by `scripts/stamp_downloads_page.py` and committed; `check_site.py` (check `downloads-page`) fails when a stamp does
+not match its file. Left: deploying it (`website`, then `website-production`).
 
 ## WEB-F-22 — an FML playground on openflexo.org, backed by the FML language server  ·  `TODO`
+
+**GitHub:** [openflexo-team/website#54](https://github.com/openflexo-team/website/issues/54)
 
 **Status:** TODO
 

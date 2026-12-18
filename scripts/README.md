@@ -9,6 +9,7 @@ the root of this repository.
 | `check_site.py` | consistency checks of the whole site; exit status 1 on any error | network (`--offline` to skip); sibling clones of `openflexo-packaging`, `openflexo-buildplugin`, `openflexo-dev` for two checks |
 | `generate_version_table.py` | rewrites `docs/develop/component-versions.md` from the `buildconfig` of `openflexo-buildplugin` | the sibling clone `openflexo-buildplugin` |
 | `generate_repository_map.py` | rewrites `docs/develop/repository-map.md` from the `settings.gradle` of `openflexo-dev` | the sibling clone `openflexo-dev` |
+| `stamp_downloads_page.py` | stamps `downloads.css` and `downloads.js` in `downloads-server/index.html` with the hash of their content (`?v=...`), so that browsers do not keep an earlier copy; run it after editing them | nothing |
 | `generate_fml_specification.py` | rewrites `docs/guide/fml-specification/` from the `spec/` directory of `openflexo-core` | the sibling clone `openflexo-core` |
 | `update_publications.py` | refreshes the publications from HAL | network |
 | `update_publication_thumbnails.py` | first-page thumbnails of the publications | PDFs downloaded by hand, macOS (PDFKit through `osascript`), Pillow |

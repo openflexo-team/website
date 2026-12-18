@@ -37,6 +37,11 @@ A product whose files run on every platform (the VS Code extensions of `FML-VSCo
 folder itself, `/<product directory>/<version>/<yyyy-MM-dd>/<files>`, and declares `platformIndependent: true`:
 they fill the same table, in one "All platforms" column.
 
+After editing `downloads.css` or `downloads.js`, run `python3 scripts/stamp_downloads_page.py`: `index.html` references them
+with the hash of their content (`/downloads.js?v=...`). The server sends them without `Cache-Control`, so a browser that has
+seen the page keeps its copy for a while; a new URL makes it fetch the new file. `scripts/check_site.py` fails when a stamp
+does not match its file.
+
 The website links to the anchors `#openflexo`, `#fml-vscode`, `#formose`, `#pamela-editor` and `#cta`
 (`src/pages/downloads.js`, `docs/research/projects/`): keep them stable.
 
