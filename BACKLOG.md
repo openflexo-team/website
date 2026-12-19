@@ -309,11 +309,11 @@ only by browsing raw Apache listings, and the site's footer pointed to `/openfle
 * Online since 2026-12-17 (Jenkins `website` #1502, `website-production` #73): every product read
   from the server, the site's Downloads box and footer point to it.
 
-## WEB-F-21 — downloads.openflexo.org lists the FML extension for VS Code and the language-server bundles  ·  `IN PROGRESS`
+## WEB-F-21 — downloads.openflexo.org lists the FML extension for VS Code and the language-server bundles  ·  `DONE`
 
 **GitHub:** [openflexo-team/website#53](https://github.com/openflexo-team/website/issues/53)
 
-**Status:** IN PROGRESS
+**Status:** DONE
 
 The snapshots of the FML extension for VS Code and of its adapter extensions (`.vsix`), and the bundles of jars of the technology
 adapters for the FML language server (`lsp-bundle` zips, for editors other than VS Code), are to be published in a dated folder of
@@ -345,7 +345,8 @@ Found after the deployment (2026-12-18): a browser that had seen the page the da
 the three files without `Cache-Control`, only `Last-Modified` and `ETag`), so the new product did not show until a forced reload. Decided
 with the user: `index.html` references `downloads.css` and `downloads.js` with the hash of their content (`?v=<10 hexadecimal digits of
 the SHA-256>`), written by `scripts/stamp_downloads_page.py` and committed; `check_site.py` (check `downloads-page`) fails when a stamp does
-not match its file. Left: deploying it (`website`, then `website-production`).
+not match its file. Deployed by `website` #1504 (revision `f37616a`) and `website-production` #75: the page online references
+`downloads.css?v=2ce4f972e3` and `downloads.js?v=503aea590d`, which match the files served.
 
 ## WEB-F-22 — an FML playground on openflexo.org, backed by the FML language server  ·  `TODO`
 
