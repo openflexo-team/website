@@ -69,6 +69,24 @@
             "url": "https://github.com/openflexo-team/openflexo-odt"
         },
         {
+            "name": "CSV",
+            "description": "CSV files",
+            "logo": null,
+            "url": "https://github.com/openflexo-team/openflexo-csv"
+        },
+        {
+            "name": "Markdown",
+            "description": "Markdown documents",
+            "logo": "/img/components/ta/markdown_ta/Markdown32x32.png",
+            "url": "https://github.com/openflexo-team/openflexo-markdown"
+        },
+        {
+            "name": "MCP",
+            "description": "Model Context Protocol servers",
+            "logo": null,
+            "url": "https://github.com/openflexo-team/openflexo-mcp"
+        },
+        {
             "name": "GINA",
             "description": "GINA user interface components",
             "logo": "/img/components/ta/gina_ta/GINA64x64.png",
@@ -227,7 +245,7 @@
         },
         {
             "version": "Infrastructure version 3.0 (snapshot)",
-            "label": "Development snapshot, built on October 24, 2026. Not a release: the installers are not signed and embed their own Java runtime",
+            "label": "Development snapshot, built continuously. Not a release: the installers are not signed and embed their own Java runtime",
             "packages": [
                 {
                     "name": "Openflexo Maintainer",
@@ -247,7 +265,9 @@
                         "M/S PowerPoint",
                         "ODT",
                         "PDF",
-                        "GINA",
+                        "CSV",
+                        "Markdown",
+                        "MCP",
                         "JDBC",
                         "Kafka",
                         "Java",
@@ -257,11 +277,7 @@
                         "JSON",
                         "Rhapsody"
                     ],
-                    "downloadUrl": {
-                        "mac": "https://downloads.openflexo.org/openflexo/3.0-SNAPSHOT/2026-10-24/Mac/Openflexo%20FlexoMaintainer-3.0.dmg",
-                        "linux": "https://downloads.openflexo.org/openflexo/3.0-SNAPSHOT/2026-10-24/Linux/openflexo-flexomaintainer_3.0-1_amd64.deb",
-                        "windows": "https://downloads.openflexo.org/openflexo/3.0-SNAPSHOT/2026-10-24/Windows/Openflexo%20FlexoMaintainer-3.0.exe"
-                    }
+                    "latestBuild": "https://downloads.openflexo.org/#openflexo"
                 },
                 {
                     "name": "FreeModellingEditor",
@@ -273,11 +289,7 @@
                         "Diagram",
                         "M/S PowerPoint"
                     ],
-                    "downloadUrl": {
-                        "mac": "https://downloads.openflexo.org/openflexo/3.0-SNAPSHOT/2026-10-24/Mac/Openflexo%20FreeModelling-3.0.dmg",
-                        "linux": "https://downloads.openflexo.org/openflexo/3.0-SNAPSHOT/2026-10-24/Linux/openflexo-freemodelling_3.0-1_amd64.deb",
-                        "windows": "https://downloads.openflexo.org/openflexo/3.0-SNAPSHOT/2026-10-24/Windows/Openflexo%20FreeModelling-3.0.exe"
-                    }
+                    "latestBuild": "https://downloads.openflexo.org/#openflexo"
                 },
                 {
                     "name": "Openflexo Designer",
@@ -297,17 +309,15 @@
                         "M/S PowerPoint",
                         "ODT",
                         "PDF",
-                        "GINA",
+                        "CSV",
+                        "Markdown",
+                        "MCP",
                         "JDBC",
                         "Kafka",
                         "Java",
                         "OPC-UA"
                     ],
-                    "downloadUrl": {
-                        "mac": "https://downloads.openflexo.org/openflexo/3.0-SNAPSHOT/2026-10-24/Mac/Openflexo%20Designer-3.0.dmg",
-                        "linux": "https://downloads.openflexo.org/openflexo/3.0-SNAPSHOT/2026-10-24/Linux/openflexo-designer_3.0-1_amd64.deb",
-                        "windows": "https://downloads.openflexo.org/openflexo/3.0-SNAPSHOT/2026-10-24/Windows/Openflexo%20Designer-3.0.exe"
-                    }
+                    "latestBuild": "https://downloads.openflexo.org/#openflexo"
                 },
                 {
                     "name": "Openflexo Headless",
@@ -322,22 +332,18 @@
                         "M/S PowerPoint",
                         "ODT",
                         "PDF",
-                        "GINA",
+                        "CSV",
+                        "Markdown",
+                        "MCP",
                         "JDBC",
                         "Kafka"
                     ],
-                    "downloadUrl": {
-                        "mac": "https://downloads.openflexo.org/openflexo/3.0-SNAPSHOT/2026-10-24/Mac/Openflexo%20Headless-3.0.dmg",
-                        "linux": "https://downloads.openflexo.org/openflexo/3.0-SNAPSHOT/2026-10-24/Linux/openflexo-headless_3.0-1_amd64.deb",
-                        "windows": "https://downloads.openflexo.org/openflexo/3.0-SNAPSHOT/2026-10-24/Windows/Openflexo%20Headless-3.0.exe"
-                    }
+                    "latestBuild": "https://downloads.openflexo.org/#openflexo"
                 },
                 {
                     "name": "Openflexo Server",
                     "description": "HTTP server exposing the Openflexo infrastructure through a REST API. Delivered as a Linux archive only.",
-                    "downloadUrl": {
-                        "linux": "https://downloads.openflexo.org/openflexo/3.0-SNAPSHOT/2026-10-24/Linux/openflexo-server-3.0-SNAPSHOT.tar.gz"
-                    }
+                    "latestBuild": "https://downloads.openflexo.org/#openflexo"
                 }
             ]
         }

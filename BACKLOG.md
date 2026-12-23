@@ -387,9 +387,9 @@ Done in the repository (2026-12-23): **FML for Eclipse** in `PRODUCTS` (`#fml-ec
 (among them, uncheck "Contact all update sites"), and a link in the `AllDownloads` box of the Downloads page. Deployed the same day by `website` #1505 and
 `website-production` #76.
 
-## WEB-F-24 — a page per product for the downloads, with a menu on the left  ·  `IN PROGRESS`
+## WEB-F-24 — a page per product for the downloads, with a menu on the left  ·  `DONE`
 
-**Status:** IN PROGRESS
+**Status:** DONE (2026-12-23)
 
 The Downloads page of the site was one long React page without a menu, and downloads.openflexo.org showed all the products one after the
 other.
@@ -404,4 +404,4 @@ Done in the repository (2026-12-23):
 * **downloads.openflexo.org**: the same menu, one product shown at a time, at the same anchors as before.
 * The site says what a product is and how to install it, the download server lists its files; each links to the other, product by product.
 
-Left: the build on Jenkins, the check of the test site, then the production.
+Online on both sites since 2026-12-23, checked there.

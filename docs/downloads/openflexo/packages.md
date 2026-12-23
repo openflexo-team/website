@@ -12,7 +12,7 @@ import {PackageVersions} from '@site/src/components/Downloads';
 What each package contains, and its download links. Click a version to open it.
 
 The 2.99 packages need **Java 8**: read [Installing the 2.99 release](/docs/downloads/openflexo/install) before you start. The 3.0 installers
-embed their own Java: see [Continuous builds of 3.0](/docs/downloads/openflexo/continuous-builds). The links of 3.0 point to a given build;
-[downloads.openflexo.org](https://downloads.openflexo.org/#openflexo) shows the latest one.
+embed their own Java: see [Continuous builds of 3.0](/docs/downloads/openflexo/continuous-builds). Their latest
+build is on [downloads.openflexo.org](https://downloads.openflexo.org/#openflexo).
 
 <PackageVersions />

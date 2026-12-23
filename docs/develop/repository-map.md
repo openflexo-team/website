@@ -5,7 +5,7 @@ title: Repository map
 
 # Repository map
 
-<!-- Generated 2026-10-23 by scripts/generate_repository_map.py.
+<!-- Generated 2026-12-23 by scripts/generate_repository_map.py.
      Do not hand-edit -- re-run the script instead. -->
 
 Openflexo is not a single repository: the infrastructure is made of independent repositories,
@@ -47,7 +47,6 @@ another one. See [Set up your workspace](./setup) to check them out and build th
 | [openflexo-diagram](https://github.com/openflexo-team/openflexo-diagram) | Openflexo's native diagramming technology | Stabilised |
 | [openflexo-docx](https://github.com/openflexo-team/openflexo-docx) | Microsoft Word documents (.doc, .docx) | Stabilised |
 | [openflexo-emf](https://github.com/openflexo-team/openflexo-emf) | EMF-based metamodels and models | Stabilised |
-| [openflexo-gina](https://github.com/openflexo-team/openflexo-gina) | GINA user-interface components, as a federated resource | Retired |
 | [openflexo-rest](https://github.com/openflexo-team/openflexo-rest) | REST web services | Migration in progress |
 | [openflexo-java](https://github.com/openflexo-team/openflexo-java) | Java source code | Limited support |
 | [openflexo-jdbc](https://github.com/openflexo-team/openflexo-jdbc) | Relational databases via JDBC | Migration in progress |

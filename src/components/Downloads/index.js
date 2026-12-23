@@ -86,7 +86,7 @@ function ContentRows({title, components, packages, field}) {
                 <tr key={component.name}>
                     <th scope="row">
                         <span className={styles.component}>
-                            <img src={component.logo} alt="" />
+                            {component.logo ? <img src={component.logo} alt="" /> : <span className={styles.noLogo} />}
                             {component.name}
                         </span>
                     </th>
@@ -123,7 +123,10 @@ function VersionTable({version, contents = true}) {
                         <th scope="row" className={styles.rowTitle}>Download</th>
                         {packages.map(pck => (
                             <td key={pck.name}>
-                                {PLATFORMS.map(platform => (
+                                {pck.latestBuild && (
+                                    <a href={pck.latestBuild} className={styles.download} aria-label={`${pck.name}, latest build`}>Latest build</a>
+                                )}
+                                {pck.downloadUrl && PLATFORMS.map(platform => (
                                     <a key={platform.key} href={pck.downloadUrl[platform.key]} className={styles.download}
                                         aria-label={`${pck.name} for ${platform.label}`}>{platform.label}</a>
                                 ))}

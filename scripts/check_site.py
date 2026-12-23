@@ -16,8 +16,8 @@ What it checks
   registry     technology-adapters.json is well formed, its logos exist, ids are unique
   downloads    every technology adapter used by downloads.json is in the registry, and the
                modules / adapters of each 2.99 and 3.0 package match openflexo-packaging (branch of the same number)
-  snapshot     the snapshot date is the same everywhere in downloads.json, and is the latest one
-               published on downloads.openflexo.org (a newer one is only a warning) (network)
+  snapshot     the date of the download URLs of a version is the one of its label, and none points to a dated
+               snapshot: the server keeps the last few only, the page links to the latest build instead
   generated    docs/develop/component-versions.md and repository-map.md, and the pages of
                docs/guide/fml-specification/, are what their generators would write today (needs the
                sibling openflexo-buildplugin / openflexo-dev / openflexo-core clones)
@@ -63,7 +63,7 @@ PACKAGING_TA_HELPERS = {
     "powerpoint": "pptx", "docx": "docx", "odt": "odt", "pdf": "pdf", "gina": "gina",
     "jdbc": "jdbc", "kafka": "kafka", "java": "java", "opcUa": "opc-ua", "rest": "rest",
     "oslc": "oslc", "json": "json", "rhapsody": "rhapsody",
-    "markdown": "markdown", "http": "http", "obp2": "obp2",
+    "markdown": "markdown", "http": "http", "obp2": "obp2", "csv": "csv", "mcp": "mcp",
 }
 # Technology adapter archetypes (templates to copy): shipped by the Maintainer package, but not
 # adapters, so neither in the registry nor anywhere on the site.
@@ -74,9 +74,12 @@ PACKAGING_PACKAGES = {
     "openflexo-designer": "Openflexo Designer", "openflexo-headless": "Openflexo Headless",
     "openflexo-server-package": "Openflexo Server",
 }
-# module helper (`openflexo("<id>")`) -> (module name in downloads.json, repository holding it).
+# module helper (`openflexo("<id>")`) -> (module name in downloads.json, repository holding it). An extension of a module
+# has no name of its own: only the technology adapters it brings count.
 PACKAGING_MODULES = {
     "fme-module": ("FreeModellingEditor", "free-modelling-editor"),
+    "fme-diagram": (None, "free-modelling-editor"),
+    "fme-pptx": (None, "free-modelling-editor"),
     "om-module": ("OpenflexoModeller", "openflexo-modeller"),
     "ea-module": ("EAModule", "enterprise-architecture-editor"),
 }
@@ -366,7 +369,8 @@ def packaging_contents(workspace: Path, report, ref="2.99"):
         for module in re.findall(r'openflexo(?:Module)?\("([\w-]+)"\)', text):
             if module in PACKAGING_MODULES:
                 name, repo = PACKAGING_MODULES[module]
-                modules.add(name)
+                if name:
+                    modules.add(name)
                 module_text = git_show(workspace / repo, ref, f"{module}/build.gradle") or ""
                 for helper in re.findall(r"(?:implementation|api|runtimeOnly)\s+(\w+)Connector\(\)", module_text):
                     if helper in PACKAGING_TA_HELPERS:
@@ -445,7 +449,7 @@ def check_downloads(workspace, by_id, by_name, report):
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
 
 
-def check_snapshots(offline, report):
+def check_snapshots(report):
     data = json.loads(DOWNLOADS_PATH.read_text())
     for version in data["versions"]:
         urls = [u for p in version["packages"] for u in p.get("downloadUrl", {}).values()]
@@ -464,19 +468,8 @@ def check_snapshots(offline, report):
             label_date = f"{label.group(3)}-{MONTHS.index(label.group(1).lower()) + 1:02d}-{int(label.group(2)):02d}"
             if label_date != date:
                 report.error("snapshot", f"{version['version']}: the label says {label_date} but the URLs use {date}")
-        directory = directories.pop()
-        if offline or "SNAPSHOT" not in directory:
-            continue
-        try:
-            request = urllib.request.Request(f"https://downloads.openflexo.org/openflexo/{directory}/",
-                                             headers={"User-Agent": "Mozilla/5.0 (compatible; openflexo-site-check)"})
-            with urllib.request.urlopen(request, timeout=20) as response:
-                published = re.findall(r'href="(\d{4}-\d{2}-\d{2})/"', response.read().decode("utf-8", "replace"))
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            report.warn("snapshot", f"cannot list downloads.openflexo.org/openflexo/{directory}/: {exc}")
-            continue
-        if published and max(published) > date:
-            report.warn("snapshot", f"{version['version']}: the page uses {date} but {max(published)} is published")
+        if any("SNAPSHOT" in directory for directory in directories):
+            report.error("snapshot", f"{version['version']}: links to a dated snapshot, which the server deletes after a few weeks: use latestBuild")
 
 
 def check_generated(workspace, report):
@@ -624,14 +617,14 @@ def main():
     check_generated(args.workspace, report)
     check_specification(args.workspace, report)
     check_downloads_page(report)
+    check_snapshots(report)
     check_placeholders(report)
     check_structure(report)
     check_publications(report)
     if args.offline:
-        print("offline: external links and snapshot not checked")
+        print("offline: external links not checked")
     else:
         check_external(external, report)
-        check_snapshots(False, report)
 
     for level, check, message in report.items:
         print(f"{level:5} [{check}] {message}")
