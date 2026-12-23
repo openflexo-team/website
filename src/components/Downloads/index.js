@@ -145,10 +145,11 @@ function VersionTable({version, contents = true}) {
     )
 }
 
-/** Openflexo in the introduction: the packages of the current release, and what they contain on demand. */
+/** Openflexo in the introduction: the packages of the current release, what they contain on demand, and the continuous builds. */
 export function MainDistribution() {
     const [contents, setContents] = useState(false)
     const version = downloads_list.versions.find(v => v.expanded)
+    const snapshot = downloads_list.versions.flatMap(v => v.packages).find(pck => pck.latestBuild)
     return (
         <section className={styles.main}>
             <div className={styles.mainBand}>
@@ -172,6 +173,14 @@ export function MainDistribution() {
                 <Link className="button button--outline button--primary" to="/docs/downloads/openflexo/packages">Other versions</Link>
                 <Link className="button button--outline button--primary" to="/docs/downloads/openflexo">More about Openflexo</Link>
             </div>
+            <a href={snapshot.latestBuild} className={clsx(styles.mainBand, styles.snapshotBand)}>
+                <img src="/img/logo.png" alt="" />
+                <div>
+                    <h2>Openflexo 3.0-SNAPSHOT</h2>
+                    <span>Latest continuous build of the next version. Not a release</span>
+                </div>
+                <span className="button button--primary">Get the latest build</span>
+            </a>
         </section>
     )
 }

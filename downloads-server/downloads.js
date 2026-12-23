@@ -394,7 +394,9 @@ function renderFeatured(product, section) {
 
     for (const featured of product.featured) {
         const card = el('div', {class: `card ${featured.kind}`},
-            el('h3', {}, el('span', {class: `badge ${featured.kind}`}, KIND_LABELS[featured.kind]), ' ', product.name, ' ', featured.version),
+            el('div', {class: 'band'}, product.logo ? el('img', {src: product.logo, alt: ''}) : null,
+                el('h3', {}, product.name, ' ', featured.version),
+                el('span', {class: `badge ${featured.kind}`}, KIND_LABELS[featured.kind])),
             featured.note ? el('p', {class: 'note', html: featured.note}) : null)
         section.append(card)
         renderVersion(product, featured.version, card)

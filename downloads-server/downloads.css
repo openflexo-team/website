@@ -77,11 +77,12 @@ code { font-family: var(--mono); font-size: 90%; background: var(--surface); bor
     border-bottom: 3px solid var(--primary); padding-bottom: 0.3rem; }
 .product-logo { height: 40px; }
 
-.card { border: 1px solid var(--border); border-radius: 0.4rem; padding: 1rem 1.5rem; margin: 1rem 0;
-    box-shadow: 0 1px 2px 0 #0000001a; }
-.card.continuous { border-left: 5px solid var(--primary); }
-.card.release { border-left: 5px solid var(--secondary); }
-.card h3 { margin: 0 0 0.3rem; font-size: 1.3rem; }
+.card { margin: 1.5rem 0 2.5rem; }
+/* The green band of a version, as on the Downloads pages of the site */
+.band { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; background: #87b92440;
+    border-left: 5px solid var(--primary); border-radius: 0.4rem; padding: 1rem; margin-bottom: 1rem; }
+.band img { height: 48px; }
+.band h3 { margin: 0; font-size: 1.6rem; line-height: 1.25; }
 .note { margin: 0 0 0.5rem; color: var(--muted); }
 
 .badge { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;

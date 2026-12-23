@@ -47,6 +47,23 @@
   height: 48px;
 }
 
+.snapshotBand {
+  background-color: color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);
+  color: var(--ifm-font-color-base);
+  flex-wrap: wrap;
+  margin: 2rem 0 0;
+}
+
+.snapshotBand > div {
+  flex: 1 1 14rem;
+}
+
+.snapshotBand:hover {
+  background-color: color-mix(in srgb, var(--ifm-color-primary) 25%, transparent);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
