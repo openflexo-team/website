@@ -142,9 +142,13 @@
 .table td {
   background-color: var(--ifm-custom-table-background-color);
   border: none;
-  text-align: left;
   vertical-align: top;
   width: 20%;
+}
+
+/* Apart from the cells: the build moves a rule that only centers before the others, where a common left alignment would win */
+.table th {
+  text-align: left;
 }
 
 .package {
