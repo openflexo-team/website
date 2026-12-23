@@ -77,11 +77,11 @@ generated-page checks need the sibling clones.
 package but appear nowhere on the site: removed from `downloads.json`, and ignored by the check
 when it compares packages with `openflexo-packaging`.
 
-## WEB-F-5 — Discover and Get started content  ·  `IN PROGRESS`
+## WEB-F-5 — Discover and Get started content  ·  `DONE`
 
 **GitHub:** [openflexo-team/website#40](https://github.com/openflexo-team/website/issues/40)
 
-**Status:** IN PROGRESS, written in reviewable batches
+**Status:** DONE (2026-12-23)
 
 * Batch 1 (done): Discover — what Openflexo is, model federation (terminology fixed), vocabulary,
   what you can build, the tools; FAQ corrected.
@@ -100,6 +100,9 @@ when it compares packages with `openflexo-packaging`.
   already used for the Downloads page, see below).
 * Waiting for input: comparison with other tools, and the case studies (only the MULTI Process
   Challenge and the Cyber Threat Application have a page today).
+
+**Resolution.** Batches 1 to 4 are published. Batch 3b (the two quickstarts), the comparison with other tools and the case
+studies move to `WEB-F-30`; the news are `WEB-F-12`.
 
 ## WEB-F-6 — where the user documentation of an adapter lives  ·  `BLOCKED`
 
@@ -224,11 +227,11 @@ around them.
   first-contribution walkthrough (need the real channels and starter issues), guides for Connie, Gina,
   Diana and for adding a construct to FML, API reference.
 
-## WEB-F-17 — user guide: core concepts and the FML language  ·  `IN PROGRESS`
+## WEB-F-17 — user guide: core concepts and the FML language  ·  `DONE`
 
 **GitHub:** [openflexo-team/website#50](https://github.com/openflexo-team/website/issues/50)
 
-**Status:** IN PROGRESS
+**Status:** DONE (2026-12-23)
 
 The user guide only had one concept page, the cookbook and the tutorials. It gains a section on
 the FML language (`docs/guide/fml/`) and the core concepts, written in reviewable batches. Every
@@ -254,6 +257,10 @@ examples without a technology adapter, in the repository of the adapter for one 
   serialization, not documentation for someone writing FML today.
 * Later, no priority: a grammar reference generated from the grammar, an error catalogue, a style
   guide.
+
+**Resolution.** The eight batches are published. The matching page will be revised with `CORE-D-1`, `CORE-D-12` and `CORE-F-2`
+of `openflexo-core`. The grammar reference exists: appendix A of the FML specification. The error catalogue and the style guide,
+without priority, are not tracked by another entry.
 
 ## WEB-F-19 — Components, Partners and People converted from pages to docs  ·  `DONE`
 
@@ -516,3 +523,22 @@ Screenshots: the rules of `WEB-F-14` (one window size, one theme, version 3.0, s
 what differs. The text is `docs/guide/tutorials/model-mapping-and-sync.md`, its illustrations are in `static/images/tutorials/Tutorial7-WorkingOnModelMapping/`.
 
 **Acceptance criteria.** A reader follows the tutorial from start to end on the packages of 3.0 and gets the result it announces, with the screens it shows.
+
+## WEB-F-30 — Quickstarts (spreadsheet, FML command line), comparison and case studies  ·  `TODO`
+
+**GitHub:** [openflexo-team/website#63](https://github.com/openflexo-team/website/issues/63)
+
+**Status:** TODO
+
+What is left of `WEB-F-5` (Discover and Get started content), whose batches 1 to 4 are published.
+
+**To do.**
+- Quickstart "federate a spreadsheet". The full tutorial is `WEB-F-28`; this is the short version for the Get started section.
+- Quickstart "run an FML script from the command line", with Openflexo Headless. The command line has not been verified yet.
+- Comparison with other tools: waiting for input.
+- Case studies: waiting for input. Only the MULTI Process Challenge and the Cyber Threat Application have a page today.
+
+Both quickstarts were postponed by the maintainers: they must be written from a run on the current packages, not from the 1.x tutorial.
+
+**Acceptance criteria.** A reader follows each quickstart from start to end on the current packages and gets the result it
+announces; the comparison and the case studies are published, or dropped with the reason.
