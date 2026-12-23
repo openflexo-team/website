@@ -33,16 +33,17 @@ constant at the top of `downloads.js`. Edit it when:
 * a package is added to a product (add it to `packages`; a file that matches none is still listed,
   under "Other files").
 
-A product whose files run on every platform (the VS Code extensions of `FML-VSCode`) has them in the dated
+A product whose files run on every platform (the VS Code extensions of `FML-VSCode`, the Eclipse plug-in of `FML-Eclipse`) has them in the dated
 folder itself, `/<product directory>/<version>/<yyyy-MM-dd>/<files>`, and declares `platformIndependent: true`:
-they fill the same table, in one "All platforms" column.
+they fill the same table, in one "All platforms" column. `FML-Eclipse/<version>/` also holds `update-site/`, read by Eclipse at a fixed
+address: the page shows the dated folders only.
 
 After editing `downloads.css` or `downloads.js`, run `python3 scripts/stamp_downloads_page.py`: `index.html` references them
 with the hash of their content (`/downloads.js?v=...`). The server sends them without `Cache-Control`, so a browser that has
 seen the page keeps its copy for a while; a new URL makes it fetch the new file. `scripts/check_site.py` fails when a stamp
 does not match its file.
 
-The website links to the anchors `#openflexo`, `#fml-vscode`, `#formose`, `#pamela-editor` and `#cta`
+The website links to the anchors `#openflexo`, `#fml-vscode`, `#fml-eclipse`, `#formose`, `#pamela-editor` and `#cta`
 (`src/pages/downloads.js`, `docs/research/projects/`): keep them stable.
 
 ## Deploying

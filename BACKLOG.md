@@ -375,3 +375,14 @@ without installing anything.
 
 **Acceptance criteria (to refine once an option is chosen).** On a page of openflexo.org, a unit typed in the browser shows its errors
 at their place within seconds, with no installation.
+
+## WEB-F-23 — downloads.openflexo.org lists the FML plug-in for Eclipse  ·  `IN PROGRESS`
+
+**Status:** IN PROGRESS
+
+The Jenkins job `openflexo-eclipse-3.0` publishes the plug-in in `FML-Eclipse/` (`ECLIPSE-F-3` in openflexo-eclipse): a zip in a dated folder,
+and an update site at a fixed address.
+
+Done in the repository (2026-12-23): **FML for Eclipse** in `PRODUCTS` (`#fml-eclipse`), with the address of the update site and the install steps
+(among them, uncheck "Contact all update sites"), and a link in the `AllDownloads` box of the Downloads page. Left: deployment by `website`
+then `website-production`.

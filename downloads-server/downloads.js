@@ -65,6 +65,27 @@ const PRODUCTS = [
         ],
     },
     {
+        id: 'fml-eclipse',
+        dir: 'FML-Eclipse',
+        name: 'FML for Eclipse',
+        description: 'FML, the modelling language of Openflexo, in <a href="https://www.eclipse.org/downloads/">Eclipse</a> (2024-06 or later): ' +
+            'an FML editor with diagnostics as you type, completion and colouring, from the Openflexo FML language server embedded in the ' +
+            'plug-in. Each technology adapter is a feature of its own.',
+        platformIndependent: true,
+        featured: [
+            {version: '3.0-SNAPSHOT', kind: 'continuous',
+                note: 'In Eclipse, <i>Help › Install New Software… › Add…</i>, with the location ' +
+                    '<code>https://downloads.openflexo.org/FML-Eclipse/3.0-SNAPSHOT/update-site/</code>. Check <b>FML (OpenFlexo)</b> and the ' +
+                    'adapters your FML units use, and <b>uncheck <i>Contact all update sites during install</i></b>: otherwise Eclipse may ' +
+                    'update parts of itself, and no longer start. Later versions come with <i>Help › Check for Updates</i>. The archive below is ' +
+                    'the same site, to install without network. ' +
+                    '<a href="https://github.com/openflexo-team/openflexo-eclipse">More about the plug-in</a>.'},
+        ],
+        packages: [
+            {name: 'FML (OpenFlexo)', match: /^fml-eclipse-/, hint: 'The plug-in and its technology adapters (JSON, CSV, DocX, OWL)'},
+        ],
+    },
+    {
         id: 'formose',
         dir: 'Formose',
         name: 'Formose',
