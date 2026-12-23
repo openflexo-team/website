@@ -6,7 +6,9 @@
  * Layout of the server, written by the publication jobs:
  *   /<product directory>/<version>/<yyyy-MM-dd>/{Linux,Mac,Windows}/<files> (+ SHA256SUMS)
  *
- * To add a product, a featured version or a package, edit PRODUCTS below.
+ * One product is shown at a time, the one of the anchor (#formose), chosen in the menu; without an anchor, the introduction.
+ *
+ * To add a product, a featured version or a package, edit PRODUCTS below. `page` is its page on openflexo.org.
  */
 
 'use strict'
@@ -21,13 +23,13 @@ const PRODUCTS = [
         logo: SITE + '/img/logo.png',
         description: 'The model federation infrastructure: modules, technology adapters and the FML interpreter, ' +
             'in ready-to-run packages. Choose <b>Openflexo Designer</b> if you are not sure which package you need.',
-        install: SITE + '/downloads#install',
+        page: '/docs/downloads/openflexo',
         featured: [
             {version: '3.0-SNAPSHOT', kind: 'continuous',
                 note: 'Development version 3.0. Each installer embeds its own Java runtime; the portable archives ' +
-                    '(.tar.gz) need Java 17 or later. <a href="' + SITE + '/downloads#snapshot">How to install it</a>.'},
+                    '(.tar.gz) need Java 17 or later. <a href="' + SITE + '/docs/downloads/openflexo/continuous-builds">How to install it</a>.'},
             {version: '2.99', kind: 'release',
-                note: 'Latest stable release. Needs Java 8. <a href="' + SITE + '/downloads#install">How to install it</a>.'},
+                note: 'Latest stable release. Needs Java 8. <a href="' + SITE + '/docs/downloads/openflexo/install">How to install it</a>.'},
         ],
         // First match wins: "server" must come before nothing that also matches it.
         packages: [
@@ -41,6 +43,7 @@ const PRODUCTS = [
     {
         id: 'fml-vscode',
         dir: 'FML-VSCode',
+        page: '/docs/downloads/fml-vscode',
         name: 'FML for VS Code',
         description: 'FML, the modelling language of Openflexo, in <a href="https://code.visualstudio.com/">VS Code</a>: ' +
             'diagnostics as you type (syntax errors, unresolved types, validation) and colouring, from the Openflexo FML language ' +
@@ -67,6 +70,7 @@ const PRODUCTS = [
     {
         id: 'fml-eclipse',
         dir: 'FML-Eclipse',
+        page: '/docs/downloads/fml-eclipse',
         name: 'FML for Eclipse',
         description: 'FML, the modelling language of Openflexo, in <a href="https://www.eclipse.org/downloads/">Eclipse</a> (2024-06 or later): ' +
             'an FML editor with diagnostics as you type, completion and colouring, from the Openflexo FML language server embedded in the ' +
@@ -88,6 +92,7 @@ const PRODUCTS = [
     {
         id: 'formose',
         dir: 'Formose',
+        page: '/docs/downloads/formose',
         name: 'Formose',
         description: 'Formod, the requirements engineering tool of the <a href="' + SITE +
             '/docs/research/projects/formose">Formose project</a>, built on Openflexo, with its B technology adapter.',
@@ -103,6 +108,7 @@ const PRODUCTS = [
     {
         id: 'pamela-editor',
         dir: 'PamelaEditor',
+        page: '/docs/downloads/pamela-editor',
         name: 'PAMELA Editor',
         logo: SITE + '/img/components/pamela/pamela_logo64x64.png',
         description: 'A graphical editor for <a href="https://github.com/openflexo-team/pamela">PAMELA</a> models: it reads ' +
@@ -119,6 +125,7 @@ const PRODUCTS = [
     {
         id: 'cta',
         dir: 'CTA',
+        page: '/docs/downloads/cta',
         name: 'Cyber Threat Application',
         description: 'Prototype of the <a href="' + SITE + '/docs/research/projects/cta">Cyber Threat Application</a> ' +
             'research project, built on Openflexo 2.0. No longer maintained.',
@@ -382,7 +389,8 @@ async function renderVersion(product, version, container) {
 async function renderProduct(product, root) {
     const section = el('section', {class: 'product', id: product.id})
     const title = el('h2', {}, product.logo ? el('img', {src: product.logo, alt: '', class: 'product-logo'}) : null, product.name)
-    section.append(title, el('p', {html: product.description}))
+    section.append(title, el('p', {html: product.description}),
+        el('p', {}, el('a', {href: SITE + product.page}, 'What it is and how to install it'), ' (openflexo.org)'))
     root.append(section)
 
     for (const featured of product.featured) {
@@ -424,18 +432,50 @@ async function renderProduct(product, root) {
     section.append(archive)
 }
 
-function renderToc() {
-    const toc = document.getElementById('toc')
-    toc.append('Jump to: ')
-    PRODUCTS.forEach((product, index) => {
-        if (index > 0) {
-            toc.append(' · ')
-        }
-        toc.append(el('a', {href: '#' + product.id}, product.name))
+/** The left menu: the introduction, then the products. */
+function renderMenu() {
+    const menu = document.getElementById('menu')
+    menu.append(el('a', {href: '#'}, 'Introduction'))
+    PRODUCTS.forEach(product => menu.append(el('a', {href: '#' + product.id}, product.name)))
+}
+
+/** The products as cards, in the introduction. */
+function renderCards() {
+    const cards = document.getElementById('cards')
+    PRODUCTS.forEach(product => {
+        const card = el('a', {href: '#' + product.id, class: 'product-card'},
+            el('b', {}, product.logo ? el('img', {src: product.logo, alt: ''}) : null, product.name))
+        const versions = product.featured.map(f => `${f.version} (${KIND_LABELS[f.kind].toLowerCase()})`)
+        card.append(el('span', {class: 'hint'}, versions.length > 0 ? versions.join(', ') : 'Former versions only'))
+        cards.append(card)
     })
 }
 
+/** Shows the product of the anchor, or the introduction. A product reads the server the first time it is shown. */
+function showSelected() {
+    const id = decodeURIComponent(location.hash.slice(1))
+    const product = PRODUCTS.find(p => p.id === id)
+    const root = document.getElementById('products')
+    if (product && !document.getElementById(product.id)) {
+        renderProduct(product, root)
+    }
+    document.getElementById('introduction').hidden = Boolean(product)
+    for (const section of root.children) {
+        section.hidden = section.id !== product?.id
+    }
+    for (const link of document.querySelectorAll('#menu a')) {
+        if (link.getAttribute('href') === '#' + (product ? product.id : '')) {
+            link.setAttribute('aria-current', 'page')
+        } else {
+            link.removeAttribute('aria-current')
+        }
+    }
+    document.title = (product ? product.name + ' | ' : '') + 'Openflexo downloads'
+    window.scrollTo(0, 0)
+}
+
 document.getElementById('year').textContent = new Date().getFullYear()
-renderToc()
-const root = document.getElementById('products')
-PRODUCTS.forEach(product => renderProduct(product, root))
+renderMenu()
+renderCards()
+window.addEventListener('hashchange', showSelected)
+showSelected()

@@ -20,7 +20,7 @@ platform version fixes a compatible set of them: the
 * **2.99** is the latest stable release, published in October 2026. It replaces the former XML
   serialization of virtual models with the textual FML syntax. It needs Java 8.
 * **3.0** follows 2.99 and is under development. It requires **Java 17 or later** to build and run
-  from the sources. Its snapshot builds are published on the [Downloads page](/downloads#snapshot):
+  from the sources. Its snapshot builds are published on the [Downloads page](/docs/downloads/openflexo/continuous-builds):
   their installers embed their own Java runtime, so a snapshot needs no Java installed. They are
   development builds, not signed.
 

@@ -19,7 +19,7 @@ You do not download Openflexo's components one by one: they come in ready-to-run
 | expose the infrastructure over HTTP | **Openflexo Server** (Linux archive only) |
 
 If you are not sure, choose **Openflexo Designer**. [The tools](/docs/discover/tools) describe what
-each package contains, and the [Downloads page](/downloads) lists the exact technology adapters of
+each package contains, and the [Downloads page](/docs/downloads/openflexo/packages) lists the exact technology adapters of
 each package, for each version.
 
 ## 2. Install Java 8
@@ -40,14 +40,14 @@ application freezes at startup. No package bundles a Java runtime, so install on
   own, and run `start.sh`.
 
 The step-by-step instructions for each system, with the exact commands, are in
-[Installing and running Openflexo](/downloads#install) on the Downloads page.
+[Installing the 2.99 release](/docs/downloads/openflexo/install).
 
 ## Trying the 3.0 snapshot
 
-Snapshots of the next version, 3.0, are published on the [Downloads page](/downloads#snapshot). They
+Snapshots of the next version, 3.0, are published on the [Downloads page](/docs/downloads/openflexo/continuous-builds). They
 are development builds, not a release, and unlike 2.99 they need no Java installed: each installer
 embeds its own Java 17 runtime. They are not signed, so Windows and macOS warn you the first time you
-run one; the [instructions](/downloads#snapshot) say what to click on each system.
+run one; the [instructions](/docs/downloads/openflexo/continuous-builds) say what to click on each system.
 
 ## Next
 

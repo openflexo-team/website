@@ -1,0 +1,107 @@
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  margin-bottom: 2rem;
+}
+
+.card {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  color: var(--ifm-font-color-base);
+  gap: 0.5rem;
+  padding: 1.25rem;
+}
+
+.card:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.cardTitle {
+  align-items: center;
+  display: flex;
+  font-size: 1.2rem;
+  font-weight: 700;
+  gap: 0.5rem;
+}
+
+.cardTitle img {
+  height: 28px;
+}
+
+.version {
+  cursor: pointer;
+  display: block;
+  font-family: inherit;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  text-align: left;
+  width: 100%;
+}
+
+.version b {
+  display: block;
+  font-size: 1.3rem;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  display: table;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  background-color: var(--ifm-custom-table-background-color);
+  border: none;
+  text-align: left;
+  vertical-align: top;
+  width: 20%;
+}
+
+.table thead p {
+  font-size: 0.85rem;
+  font-weight: 400;
+  margin: 0.25rem 0 0;
+}
+
+.table td > svg {
+  width: 24px;
+}
+
+.table .group {
+  font-size: 1.15rem;
+  padding-top: 1.5rem;
+}
+
+.component {
+  align-items: center;
+  display: flex;
+  font-weight: 400;
+  gap: 0.6rem;
+}
+
+.component img {
+  width: 25px;
+}
+
+.download {
+  border: 2px solid var(--ifm-link-color);
+  border-radius: 25px;
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  max-width: 7rem;
+  padding: 3px 10px;
+  text-align: center;
+}
+
+.download:hover {
+  background-color: var(--ifm-link-color);
+  color: var(--ifm-custom-table-background-color);
+  text-decoration: none;
+}

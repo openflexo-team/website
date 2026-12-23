@@ -7,7 +7,7 @@ description: The applications built on the Openflexo infrastructure, and which p
 # The tools
 
 The applications below are built on the same infrastructure. Each package on the
-[Downloads page](/downloads) bundles some of them with a set of technology adapters.
+[Downloads page](/docs/downloads/openflexo/packages) bundles some of them with a set of technology adapters.
 
 ## FreeModellingEditor
 
@@ -50,4 +50,4 @@ archive only.
 | Openflexo Server | the HTTP server |
 
 If you are not sure which one to pick, choose **Openflexo Designer**. The exact list of
-technology adapters of each package, per version, is on the [Downloads page](/downloads).
+technology adapters of each package, per version, is on the [Downloads page](/docs/downloads/openflexo/packages).

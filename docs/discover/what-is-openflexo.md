@@ -56,7 +56,7 @@ Openflexo is not a single application but a set of components that stack on one 
 
 Each of these lives in its own repository and has its own version; the
 [repository map](/docs/develop/repository-map) lists them. You do not download them one by one: they
-come in ready-to-run [packages](/downloads).
+come in ready-to-run [packages](/docs/downloads).
 
 ## What Openflexo is not
 
@@ -72,6 +72,6 @@ come in ready-to-run [packages](/downloads).
 
 ## Where to go next
 
-* Try it: [download a package](/downloads) and start with [Get started](/docs/get-started).
+* Try it: [download a package](/docs/downloads) and start with [Get started](/docs/get-started).
 * See what it can do: [what you can build](./what-you-can-build).
 * Understand the science behind it: [Research](/docs/research).

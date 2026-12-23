@@ -15,7 +15,7 @@ const DOORS = [
     description: 'Download a package and draw your first model in a quarter of an hour, with no code.',
     links: [
       {to: '/docs/get-started', label: 'Get started'},
-      {to: '/downloads', label: 'Download'},
+      {to: '/docs/downloads', label: 'Download'},
     ],
   },
   {
@@ -62,7 +62,7 @@ function LatestRelease() {
   return (
     <div className="container margin-vert--lg">
       <div className="alert alert--success">
-        <b>{latest.version}</b>: {latest.label}. <Link to="/downloads">Download it</Link>.
+        <b>{latest.version}</b>: {latest.label}. <Link to="/docs/downloads">Download it</Link>.
       </div>
     </div>
   );
@@ -112,7 +112,7 @@ export default function Home() {
             </span>
           }>
           <div className={styles.buttons}>
-            <Link className="button button--primary button--lg margin-right--md" to="/downloads">
+            <Link className="button button--primary button--lg margin-right--md" to="/docs/downloads">
               Download
             </Link>
             <Link className="button button--secondary button--lg" to="/docs/get-started">

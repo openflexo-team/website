@@ -13,7 +13,8 @@ const darkCodeTheme = themes.dracula;
  * the same shape @docusaurus/plugin-client-redirects itself generates. Apache's default
  * DirectorySlash + DirectoryIndex serve it for both `/from` and `/from/`, matching how every
  * other page on this site is already served.
- * @param {{redirects: Array<{from: string, to: string}>}} options
+ * `anchors` ({'/from#anchor': '/to'}) sends the anchors of a former page to the pages that replace its sections.
+ * @param {{redirects: Array<{from: string, to: string}>, anchors?: Record<string, string>}} options
  */
 function localRedirectsPlugin(context, options) {
   return {
@@ -22,6 +23,11 @@ function localRedirectsPlugin(context, options) {
       for (const {from, to} of options.redirects) {
         const relDir = from.replace(/^\/+/, '').replace(/\/+$/, '');
         const dir = path.join(outDir, relDir);
+        const anchors = Object.fromEntries(
+          Object.entries(options.anchors ?? {})
+            .filter(([source]) => source.startsWith(`${from}#`))
+            .map(([source, target]) => [source.slice(from.length), target]),
+        );
         fs.mkdirSync(dir, {recursive: true});
         fs.writeFileSync(
           path.join(dir, 'index.html'),
@@ -35,7 +41,7 @@ function localRedirectsPlugin(context, options) {
 </head>
 <body>
 Redirecting to <a href="${to}">${to}</a>…
-<script>location.replace(${JSON.stringify(to)});</script>
+<script>location.replace(${JSON.stringify(anchors)}[location.hash] || ${JSON.stringify(to)});</script>
 </body>
 </html>
 `,
@@ -137,7 +143,8 @@ const config = {
             label: 'Community',
           },
           {
-            to: '/downloads',
+            type: 'docSidebar',
+            sidebarId: 'downloadsSidebar',
             label: 'Downloads',
             position: 'right',
             className: 'navbar__downloads-button',
@@ -214,7 +221,7 @@ const config = {
             title: 'Community',
             items: [
               {
-                to: '/downloads',
+                to: '/docs/downloads',
                 label: 'Downloads',
               },
               {
@@ -259,11 +266,17 @@ const config = {
         // same meta-refresh + JS fallback shape @docusaurus/plugin-client-redirects itself
         // produces. See localRedirectsPlugin below.
         localRedirectsPlugin,
-        /** @type {{redirects: Array<{from: string, to: string}>}} */
+        /** @type {{redirects: Array<{from: string, to: string}>, anchors: Record<string, string>}} */
         ({
           // Explicit only, no wildcards: one entry per URL that changed when the site was
           // reorganised around its audiences. Add an entry whenever a page moves again.
+          anchors: {
+            '/downloads#install': '/docs/downloads/openflexo/install',
+            '/downloads#server': '/docs/downloads/openflexo/server',
+            '/downloads#snapshot': '/docs/downloads/openflexo/continuous-builds',
+          },
           redirects: [
+            {from: '/downloads', to: '/docs/downloads'},
             {from: '/ModelFederation', to: '/docs/discover/model-federation'},
             {from: '/papers', to: '/docs/research/publications'},
             {from: '/docs/components', to: '/docs/develop/components'},

@@ -145,7 +145,7 @@ repository.
 {current_table}
 
 Openflexo 2.99 does not run on a Java newer than 8: it freezes at startup (see
-[Installing and running Openflexo](/downloads#install)).
+[Installing and running Openflexo](/docs/downloads/openflexo/install)).
 
 ## Former versions
 

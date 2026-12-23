@@ -85,4 +85,4 @@ Science of Computer Programming, 2021.
 
 All the publications are on the [publications page](/docs/research/publications), each with its BibTeX record, and the
 [contributions](/docs/research/contributions) page groups them by theme. When you refer to a
-particular version of the software, give its version number (see [Downloads](/downloads)).
+particular version of the software, give its version number (see [Downloads](/docs/downloads)).

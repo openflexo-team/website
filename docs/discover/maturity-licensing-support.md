@@ -13,7 +13,7 @@ Openflexo is an infrastructure made of components that do not all evolve at the 
 * **Releases and snapshots.** A release is cut at the end of a QA cycle, once a version is considered
   stable; before it, release candidates (`-RCx`) are built. Snapshot builds (`-SNAPSHOT`) are the
   daily development builds: they change from one day to the next. The
-  [Downloads page](/downloads) says which kind each package is. The
+  [Downloads page](/docs/downloads/openflexo/packages) says which kind each package is. The
   [roadmap](./roadmap) explains what each version means.
 * **Technology adapters** each carry a status, decided by the architecture board: *stabilised*,
   *migration in progress*, *active development*, *limited support* or *retired*. The

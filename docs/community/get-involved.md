@@ -20,7 +20,7 @@ only code:
 * **Documentation** — this site and the per-component reference material are actively being
   rebuilt; a practitioner's account of using Openflexo for a real case is exactly what is missing
   today.
-* **Testing and bug reports** — trying a current build (see [Downloads](/downloads)) and reporting
+* **Testing and bug reports** — trying a current build (see [Downloads](/docs/downloads)) and reporting
   what breaks is useful on its own. How issues are written, labelled and planned is described in
   [Issues and planning](/docs/develop/issue-workflow).
 

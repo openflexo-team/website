@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Openflexo downloads</title>
-  <meta name="description" content="Installers of Openflexo, Formose and the PAMELA Editor: releases and continuous builds.">
+  <meta name="description" content="Files published by Openflexo: the infrastructure, FML for VS Code and Eclipse, Formose, the PAMELA Editor.">
   <link rel="icon" href="https://openflexo.org/img/favicon.ico">
-  <link rel="stylesheet" href="/downloads.css?v=2ce4f972e3">
+  <link rel="stylesheet" href="/downloads.css?v=2db4c992e4">
 </head>
 <body>
   <nav class="navbar">
@@ -23,50 +23,52 @@
       <a href="https://openflexo.org/docs/research/">Research</a>
       <a href="https://openflexo.org/docs/community/get-involved">Community</a>
     </div>
-    <a href="https://openflexo.org/downloads" class="navbar-button">Downloads</a>
+    <a href="https://openflexo.org/docs/downloads" class="navbar-button">Downloads</a>
   </nav>
 
-  <header class="hero">
-    <h1>OPENFLEXO DOWNLOADS</h1>
-    <hr>
-    <p>
-      Installers of the Openflexo infrastructure and of the applications built on it: the current release
-      and the <b>continuous builds</b>, made from the current state of the development branches.
-    </p>
-  </header>
+  <div class="layout">
+    <nav class="menu" id="menu" aria-label="Products"></nav>
 
-  <main class="container">
-    <section class="intro">
-      <p>
-        A <b>continuous build</b> (a version ending in <code>SNAPSHOT</code>) is <b>not a release</b>: it is
-        rebuilt every week from the work in progress and may change or break from one build to the next. Each
-        build lives in a directory named after its date, with one sub-directory per platform (files that run on every platform, such as the VS Code extensions, at its root) and a
-        <code>SHA256SUMS</code> file to check what you downloaded. None of the installers is signed: your
-        system warns you the first time you run one.
-      </p>
-      <p>
-        If you are new to Openflexo, start from the <a href="https://openflexo.org/downloads">Downloads page of
-        the website</a>: it explains which package to choose and
-        <a href="https://openflexo.org/downloads#install">how to install it</a>.
-      </p>
-      <nav class="toc" id="toc"></nav>
-    </section>
+    <main class="content">
+      <div id="introduction">
+        <h1>Downloads</h1>
+        <p>
+          The files published by Openflexo: the infrastructure, its editors for FML and the applications built on it. For each product, the
+          current release or the latest <b>continuous build</b>, the earlier builds and the older versions.
+        </p>
+        <p>
+          New to Openflexo? Start from the <a href="https://openflexo.org/docs/downloads">Downloads pages of the website</a>: they
+          explain what each product is, which package to choose and how to install it.
+        </p>
+        <div class="cards" id="cards"></div>
+        <h2>Releases and continuous builds</h2>
+        <p>
+          A <b>continuous build</b> (a version ending in <code>SNAPSHOT</code>) is <b>not a release</b>: it is made from the current state of
+          the development branches and may change or break from one build to the next.
+        </p>
+        <p>
+          Each build lives in a directory named after its date, with one sub-directory per platform (files that run on every platform,
+          such as the VS Code extensions, are at its root) and a <code>SHA256SUMS</code> file to check what you downloaded. None of the
+          installers is signed: your system warns you the first time you run one.
+        </p>
+      </div>
 
-    <div id="products"></div>
+      <div id="products"></div>
 
-    <noscript>
-      <p class="alert">This page lists the builds with JavaScript. Without it, browse the directories:
-        <a href="/openflexo/">Openflexo</a>, <a href="/Formose/">Formose</a>,
-        <a href="/PamelaEditor/">PAMELA Editor</a>.</p>
-    </noscript>
-  </main>
+      <noscript>
+        <p class="alert">This page lists the builds with JavaScript. Without it, browse the directories:
+          <a href="/openflexo/">Openflexo</a>, <a href="/FML-VSCode/">FML for VS Code</a>, <a href="/FML-Eclipse/">FML for Eclipse</a>,
+          <a href="/Formose/">Formose</a>, <a href="/PamelaEditor/">PAMELA Editor</a>, <a href="/CTA/">Cyber Threat Application</a>.</p>
+      </noscript>
+    </main>
+  </div>
 
   <footer class="footer">
     <div class="footer-links">
       <div>
         <h4>Openflexo</h4>
         <a href="https://openflexo.org/">Website</a>
-        <a href="https://openflexo.org/downloads">Downloads and installation</a>
+        <a href="https://openflexo.org/docs/downloads">Downloads and installation</a>
         <a href="https://openflexo.org/docs/get-started">Get started</a>
       </div>
       <div>
@@ -84,6 +86,6 @@
     <p class="copyright">Copyright © <span id="year"></span> Openflexo.</p>
   </footer>
 
-  <script src="/downloads.js?v=fd73458b2e"></script>
+  <script src="/downloads.js?v=73f75ced11"></script>
 </body>
 </html>

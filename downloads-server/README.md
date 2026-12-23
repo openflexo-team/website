@@ -6,7 +6,7 @@ files, with no dependency, copied by hand to the root of the download server.
 
 | File | Role |
 |---|---|
-| `index.html` | The page: navigation bar, banner and footer in the style of openflexo.org |
+| `index.html` | The page: navigation bar, left menu, introduction and footer in the style of openflexo.org |
 | `downloads.css` | The colours and fonts of openflexo.org (`src/css/custom.css`), restated without Infima |
 | `downloads.js` | Lists the builds by reading the directory listings of the server itself |
 
@@ -17,7 +17,8 @@ The publication jobs write every build as
     /<product directory>/<version>/<yyyy-MM-dd>/{Linux,Mac,Windows}/<files> + SHA256SUMS
 
 and Apache lists every directory (`mod_autoindex`). The script reads those listings from the same
-origin, so the page never needs an update when a build is published. For each product it shows:
+origin, so the page never needs an update when a build is published. A menu on the left gives an introduction and one view per product,
+shown for its anchor (`#formose`) and read from the server the first time it is shown. For each product it shows:
 
 * each **featured version** (the current release, the current continuous build): its latest build
   in a table, one row per package and one column per platform, then its earlier builds;
@@ -43,8 +44,11 @@ with the hash of their content (`/downloads.js?v=...`). The server sends them wi
 seen the page keeps its copy for a while; a new URL makes it fetch the new file. `scripts/check_site.py` fails when a stamp
 does not match its file.
 
+Each product has its page on the website (`docs/downloads/`), which says what it is and how to install it; `page` in `PRODUCTS` links to
+it. A product added here gets a page there, and a card in `src/components/Downloads/index.js`.
+
 The website links to the anchors `#openflexo`, `#fml-vscode`, `#fml-eclipse`, `#formose`, `#pamela-editor` and `#cta`
-(`src/pages/downloads.js`, `docs/research/projects/`): keep them stable.
+(`docs/downloads/`): keep them stable.
 
 ## Deploying
 

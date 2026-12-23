@@ -52,7 +52,7 @@ Important notes:
 
 ### 3.1 MULTI Process Challenge ported to Openflexo v2.99
 
-Get a current 2.99 build from the [Downloads page](/downloads) (the specific dated snapshot this
+Get a current 2.99 build from the [Downloads page](/docs/downloads/openflexo/packages) (the specific dated snapshot this
 page used to point at is long gone — the download server only retains dated builds from 2024
 onward).
 
@@ -63,7 +63,7 @@ implements which requirement.
 
 ### 3.2 Original version of the Challenge (Openflexo v2.0.1)
 
-Get a 2.0.1 build from the [Downloads page](/downloads) (same caveat as above — the original dated
+Get a 2.0.1 build from the [Downloads page](/docs/downloads/openflexo/packages) (same caveat as above — the original dated
 snapshot no longer exists).
 
 [Download MULTI Process Challenge Prototype](/images/research/MLMChallenge/orig_MULTIProcessChallenge.prj.zip)

@@ -376,13 +376,31 @@ without installing anything.
 **Acceptance criteria (to refine once an option is chosen).** On a page of openflexo.org, a unit typed in the browser shows its errors
 at their place within seconds, with no installation.
 
-## WEB-F-23 — downloads.openflexo.org lists the FML plug-in for Eclipse  ·  `IN PROGRESS`
+## WEB-F-23 — downloads.openflexo.org lists the FML plug-in for Eclipse  ·  `DONE`
 
-**Status:** IN PROGRESS
+**Status:** DONE
 
 The Jenkins job `openflexo-eclipse-3.0` publishes the plug-in in `FML-Eclipse/` (`ECLIPSE-F-3` in openflexo-eclipse): a zip in a dated folder,
 and an update site at a fixed address.
 
 Done in the repository (2026-12-23): **FML for Eclipse** in `PRODUCTS` (`#fml-eclipse`), with the address of the update site and the install steps
-(among them, uncheck "Contact all update sites"), and a link in the `AllDownloads` box of the Downloads page. Left: deployment by `website`
-then `website-production`.
+(among them, uncheck "Contact all update sites"), and a link in the `AllDownloads` box of the Downloads page. Deployed the same day by `website` #1505 and
+`website-production` #76.
+
+## WEB-F-24 — a page per product for the downloads, with a menu on the left  ·  `IN PROGRESS`
+
+**Status:** IN PROGRESS
+
+The Downloads page of the site was one long React page without a menu, and downloads.openflexo.org showed all the products one after the
+other.
+
+Done in the repository (2026-12-23):
+
+* **The site**: a section `docs/downloads/` with its own sidebar: an introduction with a card per product, Openflexo (packages and versions,
+  installing 2.99, continuous builds of 3.0, Server), FML for VS Code, FML for Eclipse, Formose, PAMELA Editor, Cyber Threat Application. The
+  table of the packages is a component (`src/components/Downloads`). `/downloads` and its anchors `#install`, `#server` and `#snapshot` redirect
+  to the new pages (`anchors` of the local redirects plugin).
+* **downloads.openflexo.org**: the same menu, one product shown at a time, at the same anchors as before.
+* The site says what a product is and how to install it, the download server lists its files; each links to the other, product by product.
+
+Left: the build on Jenkins, the check of the test site, then the production.
