@@ -124,15 +124,11 @@
   width: 20%;
 }
 
-.table thead th {
-  height: 1px;
-}
-
 .package {
   background-color: var(--ifm-navbar-search-input-background-color);
   border-radius: 15px;
   border-top: 4px solid var(--ifm-color-primary);
-  height: 100%;
+  min-height: 12rem;
   min-width: 9.5rem;
   padding: 0.9rem 0.75rem;
   text-align: center;
@@ -168,7 +164,8 @@
   gap: 0.6rem;
 }
 
-.component img {
+.component img,
+.noLogo {
   width: 25px;
 }
 
