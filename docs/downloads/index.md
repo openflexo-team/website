@@ -3,11 +3,18 @@ sidebar_position: 1
 title: Downloads
 description: Everything Openflexo publishes, product by product, and how to install it.
 hide_table_of_contents: true
+hide_title: true
 ---
 
-import {ProductCards} from '@site/src/components/Downloads';
+import {DownloadsBanner, MainDistribution, ProductCards} from '@site/src/components/Downloads';
 
-# Downloads
+<DownloadsBanner title="Downloads">
+The model federation infrastructure, the editors for its language FML, and the applications built on it.
+</DownloadsBanner>
+
+<MainDistribution />
+
+## Other products
 
 <ProductCards />
 

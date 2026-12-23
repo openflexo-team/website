@@ -45,6 +45,12 @@ code { font-family: var(--mono); font-size: 90%; background: var(--surface); bor
 .navbar-button { background: var(--primary); color: #fff !important; border-radius: 0.4rem; padding: 0.3rem 0.9rem; }
 .navbar-button:hover { background: var(--primary-dark); }
 
+/* Banner of the introduction, as on the site */
+.hero { text-align: center; padding: 0 0 2rem; }
+.hero hr { border: 0; height: 3px; width: 120px; background: var(--primary); margin: 0 auto 1.25rem; }
+.hero p { font-size: 13pt; max-width: 50rem; margin: 0 auto; }
+.intro { background: var(--surface); border-radius: 0.4rem; padding: 1rem 1.5rem; margin: 0 0 2rem; }
+
 /* Menu on the left and content, as the documentation pages of the site */
 .layout { display: flex; min-height: calc(100vh - 60px); }
 .menu { flex: 0 0 300px; border-right: 1px solid var(--border); padding: 0.5rem; position: sticky; top: 60px;
@@ -60,7 +66,7 @@ code { font-family: var(--mono); font-size: 90%; background: var(--surface); bor
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
 .product-card { display: flex; flex-direction: column; gap: 0.3rem; color: var(--text); border: 1px solid var(--border);
-    border-radius: 0.4rem; padding: 1rem 1.25rem; box-shadow: 0 1px 2px 0 #0000001a; }
+    border-top: 3px solid var(--primary); border-radius: 0.4rem; padding: 1rem 1.25rem; box-shadow: 0 1px 2px 0 #0000001a; }
 .product-card:hover { border-color: var(--primary); text-decoration: none; }
 .product-card b { display: flex; align-items: center; gap: 0.5rem; font-size: 1.15rem; }
 .product-card img { height: 26px; }

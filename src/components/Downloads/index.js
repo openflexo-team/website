@@ -6,14 +6,8 @@ import CheckIcon from '@site/src/components/svgIcons/CheckIcon'
 import CrossIcon from '@site/src/components/svgIcons/CrossIcon'
 import styles from './index.module.css'
 
-/** The products, one card each, on the introduction of the Downloads section. */
+/** The products other than Openflexo, one tile each, on the introduction of the Downloads section. */
 const PRODUCTS = [
-    {
-        name: 'Openflexo',
-        to: '/docs/downloads/openflexo',
-        logo: '/img/logo.png',
-        text: 'The model federation infrastructure, in ready-to-run packages: Openflexo Designer, FreeModellingEditor, Headless, Maintainer and Server.',
-    },
     {
         name: 'FML for VS Code',
         to: '/docs/downloads/fml-vscode',
@@ -41,6 +35,17 @@ const PRODUCTS = [
         text: 'The prototype of the CTA research project. No longer maintained.',
     },
 ]
+
+/** The banner of the introduction, in the style of the other pages of the site. */
+export function DownloadsBanner({title, children}) {
+    return (
+        <header className={styles.banner}>
+            <h1>{title}</h1>
+            <hr />
+            <p>{children}</p>
+        </header>
+    )
+}
 
 export function ProductCards() {
     return (
@@ -94,7 +99,8 @@ function ContentRows({title, components, packages, field}) {
     )
 }
 
-function VersionTable({version}) {
+/** The packages of a version as columns: their card, their downloads and, when `contents` is set, what they contain. */
+function VersionTable({version, contents = true}) {
     const packages = PACKAGES.map(p => version.packages.find(pck => pck.name === p.name))
     return (
         <div className={styles.tableWrapper}>
@@ -104,28 +110,66 @@ function VersionTable({version}) {
                         <th></th>
                         {PACKAGES.map(p => (
                             <th key={p.name}>
-                                {p.name}
-                                <p>{p.text}</p>
+                                <div className={styles.package}>
+                                    <b>{p.name}</b>
+                                    <p>{p.text}</p>
+                                </div>
                             </th>
                         ))}
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <th scope="row">Download</th>
+                        <th scope="row" className={styles.rowTitle}>Download</th>
                         {packages.map(pck => (
                             <td key={pck.name}>
                                 {PLATFORMS.map(platform => (
-                                    <a key={platform.key} href={pck.downloadUrl[platform.key]} className={styles.download}>{platform.label}</a>
+                                    <a key={platform.key} href={pck.downloadUrl[platform.key]} className={styles.download}
+                                        aria-label={`${pck.name} for ${platform.label}`}>{platform.label}</a>
                                 ))}
                             </td>
                         ))}
                     </tr>
-                    <ContentRows title="Modules" components={downloads_list.modules} packages={packages} field="modules" />
-                    <ContentRows title="Technology adapters" components={downloads_list.technology_adapters} packages={packages} field="ta" />
+                    {contents && (
+                        <>
+                            <ContentRows title="Modules" components={downloads_list.modules} packages={packages} field="modules" />
+                            <ContentRows title="Technology adapters" components={downloads_list.technology_adapters} packages={packages} field="ta" />
+                        </>
+                    )}
                 </tbody>
             </table>
         </div>
+    )
+}
+
+/** Openflexo in the introduction: the packages of the current release, and what they contain on demand. */
+export function MainDistribution() {
+    const [contents, setContents] = useState(false)
+    const version = downloads_list.versions.find(v => v.expanded)
+    return (
+        <section className={styles.main}>
+            <h2 className={styles.mainTitle}>
+                <img src="/img/logo.png" alt="" />
+                Openflexo
+            </h2>
+            <p>
+                The model federation infrastructure, in ready-to-run packages. If you are not sure which one to pick, choose{' '}
+                <b>Openflexo Designer</b>.
+            </p>
+            <p>
+                <b>{version.version}</b>: {version.label}. It needs <b>Java 8</b>:{' '}
+                <Link to="/docs/downloads/openflexo/install">how to install it</Link>.
+            </p>
+            <VersionTable version={version} contents={contents} />
+            <div className={styles.actions}>
+                <button type="button" className="button button--primary" aria-expanded={contents} onClick={() => setContents(!contents)}>
+                    {contents ? 'Hide the contents of the packages' : 'Compare the contents of the packages'}
+                </button>
+                <Link className="button button--outline button--primary" to="/docs/downloads/openflexo/continuous-builds">Continuous builds of 3.0</Link>
+                <Link className="button button--outline button--primary" to="/docs/downloads/openflexo/packages">Other versions</Link>
+                <Link className="button button--outline button--primary" to="/docs/downloads/openflexo">More about Openflexo</Link>
+            </div>
+        </section>
     )
 }
 
@@ -135,7 +179,7 @@ export function PackageVersions() {
     return downloads_list.versions.map((version, index) => (
         <div key={version.version}>
             <button type="button" aria-expanded={open === index} onClick={() => setOpen(open === index ? -1 : index)}
-                className={clsx('alert alert--info', styles.version)}>
+                className={clsx(styles.version, open === index && styles.versionOpen)}>
                 <b>{version.version}</b>
                 <span>{version.label}</span>
             </button>

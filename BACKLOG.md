@@ -396,7 +396,8 @@ other.
 
 Done in the repository (2026-12-23):
 
-* **The site**: a section `docs/downloads/` with its own sidebar: an introduction with a card per product, Openflexo (packages and versions,
+* **The site**: a section `docs/downloads/` with its own sidebar: an introduction that puts Openflexo first (the packages of the release)
+  and shows the other products as tiles, Openflexo (packages and versions,
   installing 2.99, continuous builds of 3.0, Server), FML for VS Code, FML for Eclipse, Formose, PAMELA Editor, Cyber Threat Application. The
   table of the packages is a component (`src/components/Downloads`). `/downloads` and its anchors `#install`, `#server` and `#snapshot` redirect
   to the new pages (`anchors` of the local redirects plugin).

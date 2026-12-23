@@ -386,12 +386,11 @@ async function renderVersion(product, version, container) {
     }
 }
 
-async function renderProduct(product, root) {
-    const section = el('section', {class: 'product', id: product.id})
+/** The title of a product, its description and its featured versions. */
+function renderFeatured(product, section) {
     const title = el('h2', {}, product.logo ? el('img', {src: product.logo, alt: '', class: 'product-logo'}) : null, product.name)
     section.append(title, el('p', {html: product.description}),
         el('p', {}, el('a', {href: SITE + product.page}, 'What it is and how to install it'), ' (openflexo.org)'))
-    root.append(section)
 
     for (const featured of product.featured) {
         const card = el('div', {class: `card ${featured.kind}`},
@@ -400,6 +399,12 @@ async function renderProduct(product, root) {
         section.append(card)
         renderVersion(product, featured.version, card)
     }
+}
+
+async function renderProduct(product, root) {
+    const section = el('section', {class: 'product', id: product.id})
+    root.append(section)
+    renderFeatured(product, section)
 
     // Every other version of the server, most recent first, each opened on demand
     let others
@@ -439,10 +444,14 @@ function renderMenu() {
     PRODUCTS.forEach(product => menu.append(el('a', {href: '#' + product.id}, product.name)))
 }
 
-/** The products as cards, in the introduction. */
-function renderCards() {
+/** The introduction: the featured versions of the first product, Openflexo, then the others as cards. */
+function renderIntroduction() {
+    const [main, ...others] = PRODUCTS
+    const section = document.getElementById('main-product')
+    renderFeatured(main, section)
+    section.append(el('p', {}, el('a', {href: '#' + main.id}, `Older versions of ${main.name}`)))
     const cards = document.getElementById('cards')
-    PRODUCTS.forEach(product => {
+    others.forEach(product => {
         const card = el('a', {href: '#' + product.id, class: 'product-card'},
             el('b', {}, product.logo ? el('img', {src: product.logo, alt: ''}) : null, product.name))
         const versions = product.featured.map(f => `${f.version} (${KIND_LABELS[f.kind].toLowerCase()})`)
@@ -459,7 +468,11 @@ function showSelected() {
     if (product && !document.getElementById(product.id)) {
         renderProduct(product, root)
     }
-    document.getElementById('introduction').hidden = Boolean(product)
+    const introduction = document.getElementById('introduction')
+    introduction.hidden = Boolean(product)
+    if (!product && !document.getElementById('cards').hasChildNodes()) {
+        renderIntroduction()
+    }
     for (const section of root.children) {
         section.hidden = section.id !== product?.id
     }
@@ -476,6 +489,5 @@ function showSelected() {
 
 document.getElementById('year').textContent = new Date().getFullYear()
 renderMenu()
-renderCards()
 window.addEventListener('hashchange', showSelected)
 showSelected()
