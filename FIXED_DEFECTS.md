@@ -4,6 +4,8 @@ Same identifiers as `KNOWN_DEFECTS.md`.
 
 ## WEB-D-9 — the 3.0 downloads of the packages table were dead, and its contents out of date  ·  `DONE`
 
+**GitHub:** [openflexo-team/website#55](https://github.com/openflexo-team/website/issues/55)
+
 **Status:** DONE (2026-12-23)
 
 **Symptom.** The 13 links of 3.0 in "Packages and versions" answered 404, and the table listed GINA but not CSV, Markdown nor MCP.
