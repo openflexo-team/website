@@ -23,22 +23,28 @@
 }
 
 .main {
-  border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 0.4rem;
-  border-top: 5px solid var(--ifm-color-primary);
-  box-shadow: 0 1px 3px 0 #0000001a;
   margin-bottom: 2.5rem;
-  padding: 1.5rem;
 }
 
-.mainTitle {
+/* The band of an open version in "Packages and versions" */
+.mainBand {
   align-items: center;
+  background-color: color-mix(in srgb, var(--ifm-color-primary) 25%, transparent);
+  border-left: 5px solid var(--ifm-color-primary);
+  border-radius: 0.4rem;
   display: flex;
-  gap: 0.6rem;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
 }
 
-.mainTitle img {
-  height: 40px;
+.mainBand h2 {
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.mainBand img {
+  height: 48px;
 }
 
 .actions {

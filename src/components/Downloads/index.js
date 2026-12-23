@@ -151,16 +151,16 @@ export function MainDistribution() {
     const version = downloads_list.versions.find(v => v.expanded)
     return (
         <section className={styles.main}>
-            <h2 className={styles.mainTitle}>
+            <div className={styles.mainBand}>
                 <img src="/img/logo.png" alt="" />
-                Openflexo
-            </h2>
+                <div>
+                    <h2>Openflexo {version.version.replace('Infrastructure version ', '')}</h2>
+                    <span>{version.label}</span>
+                </div>
+            </div>
             <p>
                 The model federation infrastructure, in ready-to-run packages. If you are not sure which one to pick, choose{' '}
-                <b>Openflexo Designer</b>.
-            </p>
-            <p>
-                <b>{version.version}</b>: {version.label}. It needs <b>Java 8</b>:{' '}
+                <b>Openflexo Designer</b>. This version needs <b>Java 8</b>:{' '}
                 <Link to="/docs/downloads/openflexo/install">how to install it</Link>.
             </p>
             <VersionTable version={version} contents={contents} />
