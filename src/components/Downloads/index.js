@@ -36,13 +36,13 @@ const PRODUCTS = [
     },
 ]
 
-/** The banner of the introduction, in the style of the other pages of the site. */
+/** The banner of the introduction, in the style of the other pages of the site. Its text is a paragraph of the Markdown page. */
 export function DownloadsBanner({title, children}) {
     return (
         <header className={styles.banner}>
             <h1>{title}</h1>
             <hr />
-            <p>{children}</p>
+            {children}
         </header>
     )
 }
