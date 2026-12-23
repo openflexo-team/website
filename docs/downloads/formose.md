@@ -13,7 +13,7 @@ its B technology adapter.
 
 **[Download the latest build](https://downloads.openflexo.org/#formose)**, for Windows, macOS or Linux.
 
-It is a [continuous build](/docs/downloads#releases-and-continuous-builds), made on Openflexo 3.0. Each installer embeds its own Java runtime; the
+It is a [continuous build](/docs/downloads/#releases-and-continuous-builds), made on Openflexo 3.0. Each installer embeds its own Java runtime; the
 portable archive (`.tar.gz`) needs Java 17 or later. The installers are not signed: the first launch goes as for
 [the continuous builds of Openflexo](/docs/downloads/openflexo/continuous-builds#with-an-installer).
 

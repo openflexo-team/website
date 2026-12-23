@@ -13,6 +13,6 @@ directly, with browsers, inspectors, class diagrams and validation.
 
 **[Download the latest build](https://downloads.openflexo.org/#pamela-editor)**, for Windows, macOS or Linux.
 
-It is a [continuous build](/docs/downloads#releases-and-continuous-builds) of version 2.0. Each installer embeds its own Java runtime; the portable
+It is a [continuous build](/docs/downloads/#releases-and-continuous-builds) of version 2.0. Each installer embeds its own Java runtime; the portable
 archive (`.tar.gz`) needs Java 17 or later. The installers are not signed: the first launch goes as for
 [the continuous builds of Openflexo](/docs/downloads/openflexo/continuous-builds#with-an-installer).

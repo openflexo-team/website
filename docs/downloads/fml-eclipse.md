@@ -12,7 +12,7 @@ diagnostics as you type, completion and colouring. The plug-in embeds the Openfl
 Each technology adapter is a feature of its own: **FML JSON**, **FML CSV**, **FML DocX** and **FML OWL**. Without the adapter of a technology, the
 units that use it are reported with errors.
 
-It is published as [continuous builds](/docs/downloads#releases-and-continuous-builds).
+It is published as [continuous builds](/docs/downloads/#releases-and-continuous-builds).
 
 ## Installing
 

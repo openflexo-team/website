@@ -12,7 +12,7 @@ Support of [FML](/docs/guide/fml), the modelling language of Openflexo, in [VS C
 Each technology adapter is an extension of its own: **FML JSON**, **FML CSV**, **FML DocX** and **FML OWL**. Without the adapter of a technology,
 the units that use it are reported with errors.
 
-It is published as [continuous builds](/docs/downloads#releases-and-continuous-builds).
+It is published as [continuous builds](/docs/downloads/#releases-and-continuous-builds).
 
 ## Installing
 
