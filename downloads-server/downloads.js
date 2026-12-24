@@ -60,10 +60,29 @@ const PRODUCTS = [
         ],
         packages: [
             {name: 'FML (OpenFlexo)', match: /^fml-language-/, hint: 'The extension, with the FML language server'},
+            // adapters:begin (written by scripts/make-adapters.js of openflexo-vscode, from its adapters.json)
             {name: 'FML JSON', match: /^fml-json-/, hint: 'Technology adapter for JSON documents'},
             {name: 'FML CSV', match: /^fml-csv-/, hint: 'Technology adapter for CSV files'},
             {name: 'FML DocX', match: /^fml-docx-/, hint: 'Technology adapter for Word documents'},
             {name: 'FML OWL', match: /^fml-owl-/, hint: 'Technology adapter for OWL ontologies'},
+            {name: 'FML B', match: /^fml-b-/, hint: 'Technology adapter for B machines'},
+            {name: 'FML Diagram', match: /^fml-diagram-/, hint: 'Technology adapter for OpenFlexo diagrams'},
+            {name: 'FML EMF', match: /^fml-emf-/, hint: 'Technology adapter for EMF models'},
+            {name: 'FML Java', match: /^fml-java-/, hint: 'Technology adapter for Java sources'},
+            {name: 'FML JDBC', match: /^fml-jdbc-/, hint: 'Technology adapter for relational databases'},
+            {name: 'FML Kafka', match: /^fml-kafka-/, hint: 'Technology adapter for Kafka servers'},
+            {name: 'FML Markdown', match: /^fml-markdown-/, hint: 'Technology adapter for Markdown documents'},
+            {name: 'FML MCP', match: /^fml-mcp-/, hint: 'Technology adapter for MCP servers'},
+            {name: 'FML ODT', match: /^fml-odt-/, hint: 'Technology adapter for OpenDocument texts'},
+            {name: 'FML OPC UA', match: /^fml-opcua-/, hint: 'Technology adapter for OPC UA servers'},
+            {name: 'FML OSLC', match: /^fml-oslc-/, hint: 'Technology adapter for OSLC services'},
+            {name: 'FML PDF', match: /^fml-pdf-/, hint: 'Technology adapter for PDF documents'},
+            {name: 'FML PPTX', match: /^fml-pptx-/, hint: 'Technology adapter for PowerPoint presentations'},
+            {name: 'FML REST', match: /^fml-rest-/, hint: 'Technology adapter for REST services'},
+            {name: 'FML Rhapsody', match: /^fml-rhapsody-/, hint: 'Technology adapter for Rhapsody projects'},
+            {name: 'FML XLSX', match: /^fml-xlsx-/, hint: 'Technology adapter for Excel workbooks'},
+            {name: 'FML XML', match: /^fml-xml-/, hint: 'Technology adapter for XML documents'},
+            // adapters:end
             {name: 'Adapter bundles', match: /-lsp-bundle\.zip$/i, hint: 'The same adapters for the language server in another editor'},
         ],
     },
@@ -86,7 +105,7 @@ const PRODUCTS = [
                     '<a href="https://github.com/openflexo-team/openflexo-eclipse">More about the plug-in</a>.'},
         ],
         packages: [
-            {name: 'FML (OpenFlexo)', match: /^fml-eclipse-/, hint: 'The plug-in and its technology adapters (JSON, CSV, DocX, OWL)'},
+            {name: 'FML (OpenFlexo)', match: /^fml-eclipse-/, hint: 'The plug-in and all its technology adapters'},
         ],
     },
     {

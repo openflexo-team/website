@@ -9,8 +9,9 @@ description: The VS Code extension for FML, its technology adapters, and how to 
 Support of [FML](/docs/guide/fml), the modelling language of Openflexo, in [VS Code](https://code.visualstudio.com/): diagnostics as you type
 (syntax errors, unresolved types, validation), completion and colouring. The extension embeds the Openflexo FML language server.
 
-Each technology adapter is an extension of its own: **FML JSON**, **FML CSV**, **FML DocX** and **FML OWL**. Without the adapter of a technology,
-the units that use it are reported with errors.
+Each technology adapter is an extension of its own: **FML JSON**, **FML XLSX**, **FML EMF**, **FML JDBC**…
+([all of them](https://github.com/openflexo-team/openflexo-vscode#technology-adapters)). Without the adapter of a technology, the units that use it
+are reported with errors.
 
 It is published as [continuous builds](/docs/downloads/#releases-and-continuous-builds).
 

@@ -9,8 +9,9 @@ description: The Eclipse plug-in for FML, its technology adapters, and how to in
 Support of [FML](/docs/guide/fml), the modelling language of Openflexo, in [Eclipse](https://www.eclipse.org/downloads/): an FML editor with
 diagnostics as you type, completion and colouring. The plug-in embeds the Openflexo FML language server, which runs on the Java of Eclipse.
 
-Each technology adapter is a feature of its own: **FML JSON**, **FML CSV**, **FML DocX** and **FML OWL**. Without the adapter of a technology, the
-units that use it are reported with errors.
+Each technology adapter is a feature of its own: **FML JSON**, **FML XLSX**, **FML EMF**, **FML JDBC**…
+([all of them](https://github.com/openflexo-team/openflexo-eclipse#technology-adapters)). Without the adapter of a technology, the units that use it
+are reported with errors.
 
 It is published as [continuous builds](/docs/downloads/#releases-and-continuous-builds).
 
